@@ -22,6 +22,14 @@ function json(obj, status) {
     headers: { "Content-Type": "application/json" },
   });
 }
+function computeRate(user) {
+  if (user.isContentCreator) return 20;
+  if ((user.referralCount || 0) >= 200) return 20;
+  return 15;
+}
+function withdrawnTotal(user) {
+  return (user.withdrawals || []).reduce((sum, w) => sum + (w.amount || 0), 0);
+}
 
 export default async (req) => {
   const auth = req.headers.get("authorization") || "";
@@ -34,7 +42,33 @@ export default async (req) => {
   const user = await users.get(`user:${payload.email}`, { type: "json" });
   if (!user) return json({ error: "not_found" }, 404);
 
-  return json({ user: { email: user.email, subscriptionActive: user.subscriptionActive } }, 200);
+  const rate = computeRate(user);
+  const available = Math.max(0, (user.referralEarnings || 0) - withdrawnTotal(user));
+
+  return json(
+    {
+      user: {
+        email: user.email,
+        dob: user.dob,
+        country: user.country,
+        city: user.city,
+        phone: user.phone,
+        subscriptionActive: !!user.subscriptionActive,
+        subscriptionActivatedAt: user.subscriptionActivatedAt || null,
+        subscriptionExpiresAt: user.subscriptionExpiresAt || null,
+        paymentStatus: user.paymentStatus || "none",
+        referralCode: user.referralCode || null,
+        referredBy: user.referredBy || null,
+        isContentCreator: !!user.isContentCreator,
+        referralRate: rate,
+        referralCount: user.referralCount || 0,
+        referralEarnings: user.referralEarnings || 0,
+        availableBalance: available,
+        withdrawals: user.withdrawals || [],
+      },
+    },
+    200
+  );
 };
 
-export const config = { path: "/api/me", method: "GET" };
+export const config = { path: "/api/me" };

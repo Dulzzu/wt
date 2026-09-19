@@ -30,6 +30,9 @@ function json(obj, status) {
     headers: { "Content-Type": "application/json" },
   });
 }
+function makeReferralCode() {
+  return crypto.randomBytes(5).toString("hex").toUpperCase();
+}
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -47,6 +50,7 @@ export default async (req) => {
   const country = String(body.country || "").trim().slice(0, 100);
   const city = String(body.city || "").trim().slice(0, 100);
   const phone = String(body.phone || "").trim().slice(0, 30);
+  const refCode = String(body.ref || "").trim().toUpperCase().slice(0, 20);
 
   if (!email || !password || !dob || !country || !city || !phone) {
     return json({ error: "fields_required" }, 400);
@@ -75,6 +79,19 @@ export default async (req) => {
   const existing = await users.get(`user:${email}`, { type: "json" });
   if (existing) return json({ error: "email_exists" }, 409);
 
+  // resolve referrer (if a valid referral code was passed and isn't self)
+  let referredBy = null;
+  if (refCode) {
+    try {
+      const { blobs } = await users.list({ prefix: "user:" });
+      const all = await Promise.all(blobs.map((b) => users.get(b.key, { type: "json" })));
+      const referrer = all.find((u) => u && u.referralCode === refCode);
+      if (referrer && referrer.email !== email) referredBy = refCode;
+    } catch {}
+  }
+
+  let referralCode = makeReferralCode();
+
   const user = {
     id: `u_${now}_${Math.random().toString(36).slice(2, 8)}`,
     email,
@@ -84,6 +101,17 @@ export default async (req) => {
     city,
     phone,
     subscriptionActive: false,
+    subscriptionActivatedAt: null,
+    subscriptionExpiresAt: null,
+    paymentStatus: "none", // 'none' | 'pending_verification' | 'active'
+    paymentPendingAt: null,
+    referralCode,
+    referredBy,
+    referralCredited: false,
+    isContentCreator: false,
+    referralCount: 0,
+    referralEarnings: 0,
+    withdrawals: [],
     createdAt: now,
   };
   await users.setJSON(`user:${email}`, user);
@@ -95,7 +123,14 @@ export default async (req) => {
   const token = signToken({ email, exp: now + 30 * 24 * 3600 * 1000 }, secret);
 
   return json(
-    { token, user: { email: user.email, subscriptionActive: user.subscriptionActive } },
+    {
+      token,
+      user: {
+        email: user.email,
+        subscriptionActive: user.subscriptionActive,
+        referralCode: user.referralCode,
+      },
+    },
     200
   );
 };
