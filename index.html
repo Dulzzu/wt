@@ -228,6 +228,26 @@ nav.scrolled{padding:9px 5%;box-shadow:0 4px 32px rgba(0,0,0,.6),0 1px 0 rgba(25
 
 /* OFFERS */
 .offers-grid{display:grid;grid-template-columns:1fr;max-width:720px;margin:0 auto}
+/* PRESALE / TOKEN ANNOUNCEMENT */
+.presale-section{padding:22px 5%}
+.presale-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:22px 26px;border:1px solid var(--border-glow);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  background:linear-gradient(135deg,rgba(62,123,250,.08),rgba(62,123,250,.02))}
+.presale-icon{font-size:32px;color:var(--accent);flex-shrink:0}
+.presale-body{flex:1;min-width:220px}
+.presale-title{font-weight:800;font-size:16px;color:var(--white);margin-bottom:6px}
+.presale-details{font-size:12.5px;color:var(--light);line-height:1.8}
+.presale-details b{color:var(--white)}
+.presale-tokenomics{font-size:12px;color:var(--gray);margin-top:10px;line-height:1.8;white-space:pre-wrap;
+  border-top:1px solid var(--border);padding-top:10px}
+.presale-cta{width:auto;flex-shrink:0;padding:12px 26px}
+.subs-closed-notice{max-width:520px;margin:0 auto;text-align:center;padding:32px 26px;
+  border:1px solid var(--border);border-radius:var(--radius);background:rgba(255,255,255,.02)}
+.subs-closed-icon{font-size:30px;color:var(--accent);margin-bottom:12px;display:block}
+.subs-closed-title{font-weight:800;font-size:16px;color:var(--white);margin-bottom:8px}
+.subs-closed-sub{font-size:13px;color:var(--gray);line-height:1.7}
+
 .offer-funded-ribbon{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:18px;
   clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
   background:rgba(255,255,255,.03);
@@ -604,6 +624,11 @@ html[dir="ltr"] .pay-modal-close{right:16px}
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
 .pay-note{font-size:12px;color:var(--gray);margin-top:10px;line-height:1.65}
+.pay-pending-spinner{font-size:38px;color:var(--accent);animation:spin 1.4s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pay-active-icon{font-size:40px;color:var(--accent)}
+.pay-active-dates{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.02);font-size:13.5px;color:var(--white);display:flex;flex-direction:column;gap:8px}
 .pay-note a{color:var(--accent)}
 /* DONATION */
 .donation-section{
@@ -649,6 +674,16 @@ html[dir="ltr"] .pay-modal-close{right:16px}
 .ref-badge::after{right:0;border-left:none}
 .ref-title{font-size:clamp(22px,3.5vw,32px);font-weight:900;color:var(--white);margin-bottom:12px}
 .ref-desc{font-size:14px;color:var(--gray);max-width:500px;margin:0 auto 26px;line-height:1.75}
+.ref-rate-cards{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.ref-rate-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:18px 30px;min-width:150px}
+.ref-rate-card-highlight{border-color:var(--border-glow);background:rgba(62,123,250,.06)}
+.ref-rate-num{font-size:30px;font-weight:900;color:var(--accent);font-family:'Space Mono',monospace}
+.ref-rate-lbl{font-size:12.5px;color:var(--light);margin-top:4px}
+.ref-creator-note{font-size:13px;color:var(--gray);margin-bottom:18px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.7}
+.ref-cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-ref-outline{background:transparent;color:var(--white);border:1px solid var(--border)}
+.btn-ref-outline:hover{border-color:var(--border-glow);background:rgba(255,255,255,.03)}
 .btn-ref{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--accent);
@@ -751,6 +786,47 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 .admin-login-box{max-width:380px;margin:80px auto;background:var(--navy);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:32px 26px}
 .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:12px}
 .admin-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:0}
+
+/* ACCOUNT MODAL */
+.account-modal-wide{max-width:560px}
+.account-tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.account-tab-btn{background:none;border:none;color:var(--gray);font-family:'Tajawal',sans-serif;font-weight:700;
+  font-size:12.5px;padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.account-tab-btn.active{color:var(--white);border-bottom-color:var(--accent)}
+.account-tab-btn:hover{color:var(--white)}
+.acc-sub-box{padding:16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.02);margin-bottom:16px}
+.acc-sub-box-title{font-weight:800;font-size:14.5px;color:var(--white);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.acc-sub-box-sub{font-size:12.5px;color:var(--gray);line-height:1.7}
+.acc-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acc-info-item{padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.01)}
+.acc-info-lbl{font-size:11px;color:var(--gray);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.acc-info-val{font-size:13.5px;color:var(--white);font-weight:600;word-break:break-word}
+.acc-panel-desc{font-size:13px;color:var(--gray);margin-bottom:14px;line-height:1.7}
+.acc-ref-link-row{display:flex;gap:8px;margin-bottom:18px}
+.acc-ref-link-row input{flex:1;padding:11px 14px;background:rgba(255,255,255,.02);border:1px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--white);font-family:'Space Mono',monospace;font-size:12.5px}
+.acc-ref-link-row button{width:48px;flex-shrink:0;padding:0}
+.acc-ref-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.acc-ref-stat{padding:14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.02);text-align:center}
+.acc-ref-stat-num{font-size:20px;font-weight:900;color:var(--accent);font-family:'Space Mono',monospace}
+.acc-ref-stat-lbl{font-size:11px;color:var(--gray);margin-top:4px}
+.acc-ref-progress{margin-top:18px}
+.acc-ref-progress-label{font-size:12px;color:var(--gray);margin-bottom:6px}
+.acc-ref-progress-track{height:6px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.acc-ref-progress-fill{height:100%;background:var(--accent);border-radius:4px;transition:width .4s}
+.acc-balance-box{padding:16px;border:1px solid var(--border-glow);border-radius:var(--radius-sm);
+  background:rgba(62,123,250,.06);margin-bottom:18px;text-align:center}
+.acc-balance-num{font-size:26px;font-weight:900;color:var(--accent);font-family:'Space Mono',monospace}
+.acc-balance-lbl{font-size:12px;color:var(--gray);margin-top:4px}
+.acc-form-label{display:block;font-size:12px;color:var(--gray);margin:12px 0 6px;font-weight:600}
+.acc-withdraw-note{font-size:11.5px;color:var(--gray);margin:8px 0 14px;line-height:1.6}
+.acc-withdraw-history{margin-top:22px;border-top:1px solid var(--border);padding-top:16px}
+.acc-withdraw-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;
+  border-bottom:1px solid var(--border);font-size:12.5px}
+.acc-withdraw-item:last-child{border-bottom:none}
+.acc-withdraw-status{font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:700;text-transform:uppercase}
+.acc-withdraw-status.pending{background:rgba(255,255,255,.08);color:var(--gray)}
+.acc-withdraw-status.paid{background:rgba(62,123,250,.15);color:var(--accent)}
 .admin-tab-btn{background:none;border:none;color:var(--gray);font-family:'Tajawal',sans-serif;font-weight:700;
   font-size:13.5px;padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
 .admin-tab-btn.active{color:var(--white);border-bottom-color:var(--white)}
@@ -937,12 +1013,30 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
   <!-- ADSENSE_SLOT_1_END -->
 </div>
 
+<!-- PRESALE / TOKEN ANNOUNCEMENT (hidden unless enabled from admin settings) -->
+<div class="presale-section" id="presaleSection" style="display:none">
+  <div class="presale-inner">
+    <div class="presale-icon"><i class="fa-solid fa-coins"></i></div>
+    <div class="presale-body">
+      <div class="presale-title" id="presaleTitle"></div>
+      <div class="presale-details" id="presaleDetails"></div>
+      <div class="presale-tokenomics" id="presaleTokenomics" style="display:none"></div>
+    </div>
+    <a href="#" target="_blank" rel="noreferrer noopener" class="btn-offer btn-offer-fill presale-cta" id="presaleCtaBtn" style="display:none"></a>
+  </div>
+</div>
+
 <!-- OFFERS -->
 <section class="section" id="offers">
   <div class="sec-head">
     <div class="eyebrow" id="offEye"></div>
     <h2 class="sec-title" id="offTitle"></h2>
     <p class="sec-desc" id="offDesc"></p>
+  </div>
+  <div class="subs-closed-notice" id="subsClosedNotice" style="display:none">
+    <i class="fa-solid fa-circle-info subs-closed-icon"></i>
+    <div class="subs-closed-title" id="subsClosedTitle"></div>
+    <div class="subs-closed-sub" id="subsClosedSub"></div>
   </div>
   <div class="offers-grid" id="offersGrid"></div>
 </section>
@@ -1101,69 +1195,103 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 <div class="pay-modal-backdrop" id="payModal">
   <div class="pay-modal">
     <button class="pay-modal-close" onclick="closePayModal()"><i class="fa-solid fa-xmark"></i></button>
-    <h3 id="payModalTitle">اختر طريقة الدفع</h3>
 
-    <button onclick="window.open('https://nowpayments.io/payment/?iid=4656970264','_blank')" class="pay-method-btn pay-usdt">
-      <i class="fa-solid fa-coins"></i><span id="payUSDTBtn">دفع عبر USDT TRC20</span>
-    </button>
+    <!-- STATE: default — no active sub, no pending payment -->
+    <div id="payStateDefault">
+      <h3 id="payModalTitle">اختر طريقة الدفع</h3>
+      <p class="pay-note" style="margin-bottom:16px" id="payInstructions">اضغط على زر الدفع أدناه لإتمام عملية الدفع بالعملات الرقمية، ثم اضغط "تم الدفع" لإخبارنا حتى نفعّل حسابك.</p>
 
-    <button class="pay-method-btn pay-binance" onclick="togglePayInfo('binanceInfo')">
-      <i class="fa-solid fa-circle-dollar-to-slot"></i><span id="payBinanceBtn">دفع عبر Binance Pay</span>
-    </button>
-    <div class="pay-info-box" id="binanceInfo">
-      <div class="pay-steps">
-        <div class="pay-step"><span class="pay-step-n">١</span><span id="binanceStep1">افتح تطبيق <strong>Binance</strong> وادخل على Binance Pay</span></div>
-        <div class="pay-step"><span class="pay-step-n">٢</span><span id="binanceStep2">اضغط على <strong>إرسال</strong> وابحث بالمعرف أدناه</span></div>
-        <div class="pay-step"><span class="pay-step-n">٣</span><span id="binanceStep3">أرسل المبلغ ثم راسلنا على تيليغرام بدليل الدفع</span></div>
+      <div style="text-align:center;margin-bottom:18px" id="nowPaymentsBtnWrap">
+        <a href="https://nowpayments.io/payment/?iid=6148659401&source=button" target="_blank" rel="noreferrer noopener">
+          <img src="https://nowpayments.io/images/embeds/payments-button-white.svg" alt="Cryptocurrency & Bitcoin payment button by NOWPayments" style="max-width:100%">
+        </a>
       </div>
-      <p style="font-size:12px;color:var(--gray);margin:10px 0 6px" id="binanceIdLabel">معرف Binance Pay:</p>
-      <div class="copy-row" onclick="copyToClip('150439508','binanceCopied')">
-        <span class="copy-id">150439508</span>
-        <button class="copy-btn-sm" id="binanceCopied"><i class="fa-solid fa-copy"></i> نسخ</button>
-      </div>
-      <p class="pay-note" style="margin-top:10px" id="binanceNoteText">بعد الدفع راسلنا مباشرة على <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">تيليغرام</a></p>
+
+      <button class="btn-offer btn-offer-fill" id="markPaidBtn" onclick="handleMarkPaid()">تم الدفع</button>
+
+      <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:16px;line-height:1.7" id="payGenNote">
+        سيتم مراسلتكم بعد الدفع مباشرة<br>
+        في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>
+      </p>
     </div>
 
-    <button class="pay-method-btn pay-kast" onclick="togglePayInfo('kastInfo')">
-      <i class="fa-solid fa-credit-card"></i><span id="payKASTBtn">دفع عبر KAST</span>
-    </button>
-        <div class="pay-info-box" id="kastInfo">
-      <div class="pay-steps">
-        <div class="pay-step"><span class="pay-step-n">١</span><span id="kastStep1">حمّل تطبيق <strong>KAST</strong> أو افتح حسابك</span></div>
-        <div class="pay-step"><span class="pay-step-n">٢</span><span id="kastStep2">أرسل المبلغ إلى الحساب أدناه</span></div>
-        <div class="pay-step"><span class="pay-step-n">٣</span><span id="kastStep3">راسلنا على تيليغرام بصورة الدفع للانضمام</span></div>
-      </div>
-      <p style="font-size:12px;color:var(--gray);margin:10px 0 6px" id="kastIdLabel">حساب KAST:</p>
-      <div class="copy-row" onclick="copyToClip('whaletarget','kastCopied')">
-        <span class="copy-id">whaletarget</span>
-        <button class="copy-btn-sm" id="kastCopied"><i class="fa-solid fa-copy"></i> نسخ</button>
-      </div>
-      <a href="https://go.kast.xyz/VqVO/ECGWFULX" target="_blank" class="pay-register" style="margin-top:10px;display:block" id="kastRegisterLink"><i class="fa-solid fa-link"></i> إنشاء حساب KAST</a>
-      <p class="pay-note" style="margin-top:8px" id="kastNoteText">راسلنا على <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">تيليغرام</a> بعد الدفع</p>
+    <!-- STATE: pending verification — user clicked "I've paid", awaiting manual admin activation -->
+    <div id="payStatePending" style="display:none;text-align:center">
+      <div class="pay-pending-spinner"><i class="fa-solid fa-circle-notch"></i></div>
+      <h3 id="payPendingTitle" style="margin-top:14px">جاري التأكد من اشتراككم...</h3>
+      <p class="pay-note" id="payPendingDesc1">يتم العمل على تفعيل حسابكم من قِبل فريقنا حالياً.</p>
+      <p class="pay-note" id="payPendingDesc2">هذه العملية يدوية ويقوم بها موظفونا مباشرة، وقد تستغرق بعض الوقت — سنقوم بتفعيل اشتراككم في أقرب فرصة.</p>
+      <p class="pay-note" style="margin-top:14px" id="payPendingContact">
+        لأي استفسار راسلنا على <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">تيليغرام</a>
+      </p>
     </div>
 
-    <button class="pay-method-btn pay-redot" onclick="togglePayInfo('redotInfo')" style="margin-top:4px">
-      <i class="fa-solid fa-circle-dot"></i><span id="payRedotBtn">دفع عبر RedotPay</span>
-    </button>
-        <div class="pay-info-box" id="redotInfo">
-      <div class="pay-steps">
-        <div class="pay-step"><span class="pay-step-n">١</span><span id="redotStep1">افتح تطبيق <strong>REDOTPAY</strong> أو أنشئ حساباً</span></div>
-        <div class="pay-step"><span class="pay-step-n">٢</span><span id="redotStep2">أرسل المبلغ إلى UID أدناه</span></div>
-        <div class="pay-step"><span class="pay-step-n">٣</span><span id="redotStep3">راسلنا على تيليغرام بصورة الدفع للانضمام</span></div>
+    <!-- STATE: active — subscription confirmed -->
+    <div id="payStateActive" style="display:none;text-align:center">
+      <div class="pay-active-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 id="payActiveTitle" style="margin-top:14px">اشتراكك مُفعَّل</h3>
+      <p class="pay-note" id="payActiveDesc">أنت الآن عضو في جزيرة الحيتان — استمتع بكل الخدمات.</p>
+      <div class="pay-active-dates">
+        <div><span id="payActiveSinceLbl">مفعّل منذ</span>: <b id="payActiveSinceVal">—</b></div>
+        <div><span id="payActiveUntilLbl">صالح حتى</span>: <b id="payActiveUntilVal">—</b></div>
       </div>
-      <p style="font-size:12px;color:var(--gray);margin:10px 0 6px" id="redotIdLabel">UID الخاص بـ REDOTPAY:</p>
-      <div class="copy-row" onclick="copyToClip('1929373012','redotCopied')">
-        <span class="copy-id">1929373012</span>
-        <button class="copy-btn-sm" id="redotCopied"><i class="fa-solid fa-copy"></i> نسخ</button>
-      </div>
-      <a href="https://url.hk/i/en/5twdn" target="_blank" class="pay-register" style="margin-top:10px;display:block" id="redotRegisterLink"><i class="fa-solid fa-link"></i> إنشاء حساب RedotPay</a>
-      <p class="pay-note" style="margin-top:8px" id="redotNoteText">راسلنا على <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">تيليغرام</a> بعد الدفع</p>
     </div>
 
-    <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:16px;line-height:1.7" id="payGenNote">
-      سيتم مراسلتكم بعد الدفع مباشرة<br>
-      في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>
-    </p>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="pay-modal-backdrop" id="accountModal">
+  <div class="pay-modal account-modal-wide">
+    <button class="pay-modal-close" onclick="closeAccountModal()"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="accModalTitle" style="margin-bottom:18px">حسابي</h3>
+
+    <div class="account-tabs">
+      <button class="account-tab-btn active" id="accTabOverviewBtn" onclick="switchAccountTab('overview')"></button>
+      <button class="account-tab-btn" id="accTabReferralBtn" onclick="switchAccountTab('referral')"></button>
+      <button class="account-tab-btn" id="accTabWithdrawBtn" onclick="switchAccountTab('withdraw')"></button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="accOverviewPanel">
+      <div class="acc-sub-box" id="accSubBox"></div>
+      <div class="acc-info-grid" id="accInfoGrid"></div>
+    </div>
+
+    <!-- REFERRAL -->
+    <div id="accReferralPanel" style="display:none">
+      <p class="acc-panel-desc" id="accRefIntro">شارك رابطك الخاص واربح عمولة عن كل اشتراك يتم عبره.</p>
+      <div class="acc-ref-link-row">
+        <input type="text" id="accRefLinkInput" readonly>
+        <button class="btn-offer btn-offer-fill" id="accCopyRefBtn" onclick="copyReferralLink()"><i class="fa-solid fa-copy"></i></button>
+      </div>
+      <div class="acc-ref-stats" id="accRefStats"></div>
+      <div class="acc-ref-progress" id="accRefProgressWrap" style="display:none">
+        <div class="acc-ref-progress-label" id="accRefProgressLbl"></div>
+        <div class="acc-ref-progress-track"><div class="acc-ref-progress-fill" id="accRefProgressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- WITHDRAW -->
+    <div id="accWithdrawPanel" style="display:none">
+      <div class="acc-balance-box" id="accBalanceBox"></div>
+      <form id="withdrawForm" onsubmit="submitWithdraw(event)">
+        <label class="acc-form-label" id="wdAddressLbl">عنوان USDT الخاص بك</label>
+        <input type="text" id="wdAddress" class="contact-input" required maxlength="200">
+        <label class="acc-form-label" id="wdNetworkLbl">الشبكة</label>
+        <select id="wdNetwork" class="contact-input" required>
+          <option value="TRC20">TRC20</option>
+          <option value="BEP20">BEP20</option>
+        </select>
+        <label class="acc-form-label" id="wdAmountLbl">المبلغ ($)</label>
+        <input type="number" id="wdAmount" class="contact-input" required min="100" step="1">
+        <p class="acc-withdraw-note" id="wdNote">الحد الأدنى للسحب 100$ — رسوم العملية 5% من مبلغ السحب</p>
+        <button type="submit" class="btn-offer btn-offer-fill" id="wdSubmitBtn">طلب سحب</button>
+        <div id="wdMsg" class="contact-form-msg"></div>
+      </form>
+      <div class="acc-withdraw-history" id="accWithdrawHistory"></div>
+    </div>
+
   </div>
 </div>
 
@@ -1221,6 +1349,8 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
               <th id="thPhone"></th>
               <th id="thDate"></th>
               <th id="thStatus"></th>
+              <th id="thReferrals"></th>
+              <th id="thCreator"></th>
               <th></th>
             </tr>
           </thead>
@@ -1305,6 +1435,60 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
           </div>
         </div>
 
+        <div class="admin-settings-divider"></div>
+
+        <div class="admin-settings-group">
+          <div class="admin-settings-row admin-settings-toggle-row">
+            <label class="admin-toggle-switch">
+              <input type="checkbox" id="setSubsClosed">
+              <span class="admin-toggle-slider"></span>
+            </label>
+            <div>
+              <div class="admin-settings-label" id="setSubsClosedLbl"></div>
+              <div class="admin-settings-hint" id="setSubsClosedHint"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-settings-divider"></div>
+
+        <div class="admin-settings-group">
+          <div class="admin-settings-label admin-settings-group-title" id="setPresaleGroupLbl"></div>
+
+          <div class="admin-settings-row admin-settings-toggle-row">
+            <label class="admin-toggle-switch">
+              <input type="checkbox" id="setPresaleEnabled">
+              <span class="admin-toggle-slider"></span>
+            </label>
+            <div>
+              <div class="admin-settings-label" id="setPresaleEnabledLbl"></div>
+              <div class="admin-settings-hint" id="setPresaleEnabledHint"></div>
+            </div>
+          </div>
+
+          <div class="admin-settings-row admin-settings-toggle-row">
+            <label class="admin-toggle-switch">
+              <input type="checkbox" id="setPresaleLaunched">
+              <span class="admin-toggle-slider"></span>
+            </label>
+            <div>
+              <div class="admin-settings-label" id="setPresaleLaunchedLbl"></div>
+              <div class="admin-settings-hint" id="setPresaleLaunchedHint"></div>
+            </div>
+          </div>
+
+          <label class="acc-form-label" id="setPresaleLinkLbl"></label>
+          <input type="text" id="setPresaleLink" class="contact-input" placeholder="https://...">
+          <label class="acc-form-label" id="setPresaleSymbolLbl"></label>
+          <input type="text" id="setPresaleSymbol" class="contact-input" placeholder="$WTC" maxlength="30">
+          <label class="acc-form-label" id="setPresaleContractLbl"></label>
+          <input type="text" id="setPresaleContract" class="contact-input" placeholder="0x..." maxlength="200">
+          <label class="acc-form-label" id="setPresaleNetworkLbl"></label>
+          <input type="text" id="setPresaleNetwork" class="contact-input" placeholder="BEP20 / TRC20 / ERC20" maxlength="60">
+          <label class="acc-form-label" id="setPresaleTokenomicsLbl"></label>
+          <textarea id="setPresaleTokenomics" class="contact-input contact-textarea" maxlength="4000" rows="5"></textarea>
+        </div>
+
         <button class="btn-offer btn-offer-fill admin-settings-save" id="setSaveBtn" onclick="saveAdminSettings()"></button>
         <div id="setSaveMsg" class="contact-form-msg"></div>
       </div>
@@ -1318,13 +1502,34 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 <!-- REFERRAL SECTION -->
 <div class="referral-section">
   <div class="ref-badge"><i class="fa-solid fa-link"></i> <span id="refBadge">برنامج الإحالة</span></div>
-  <h2 class="ref-title" id="refTitle">اشتراك مجاني مقابل الإحالة</h2>
-  <p class="ref-desc" id="refDesc">نقدم اشتراكاً مجانياً لكل من يحيل 5000 شخص حقيقي إلى منصتنا. شارك رابطك وابدأ الآن!</p>
-  <a href="https://t.me/whaletargetbot" target="_blank" class="btn-ref">
-    <i class="fa-solid fa-handshake"></i> <span id="refCTA">ابدأ الإحالة الآن</span>
+  <h2 class="ref-title" id="refTitle">اربح عمولة مقابل كل إحالة</h2>
+  <p class="ref-desc" id="refDesc">شارك رابطك الخاص واربح 15% من قيمة كل اشتراك يتم عبر إحالتك — مدى الحياة.</p>
 
-  </a>
+  <div class="ref-rate-cards">
+    <div class="ref-rate-card">
+      <div class="ref-rate-num">15%</div>
+      <div class="ref-rate-lbl" id="refRateEveryoneLbl">لكل مستخدم</div>
+    </div>
+    <div class="ref-rate-card ref-rate-card-highlight">
+      <div class="ref-rate-num">20%</div>
+      <div class="ref-rate-lbl" id="refRateCreatorLbl">لصناع المحتوى والمدونين</div>
+    </div>
+  </div>
+
+  <p class="ref-creator-note" id="refCreatorNote">
+    هل أنت صانع محتوى أو مدوّن أو مؤثر؟ راسلنا لتفعيل نسبة 20% الخاصة بك
+  </p>
+
+  <div class="ref-cta-row">
+    <a href="https://t.me/whaletargetbot" target="_blank" class="btn-ref btn-ref-outline">
+      <i class="fa-brands fa-telegram"></i> <span id="refCreatorCTA">تواصل معنا كصانع محتوى</span>
+    </a>
+    <button class="btn-ref" onclick="openReferralCta()">
+      <i class="fa-solid fa-handshake"></i> <span id="refCTA">احصل على رابط الإحالة</span>
+    </button>
+  </div>
 </div>
+
 
 <!-- DONATION SECTION -->
 <div class="donation-section">
@@ -1373,11 +1578,11 @@ const PARTNERS=[];
 const T={
   ar:{
     dir:'rtl',langBtn:'English',whaleBtn:'كن حوتاً',
-    brandTag:'منصتك للتداول الاحترافي',
+    brandTag:'أداتك المساعدة للمتداولين في الأسواق المالية',
     nav:['العروض','خدماتنا','إحصائياتنا','سياستنا'],
     promo:'عرض حصري — خصم |75%| على الباقة! سعر العرض |$85| بدلاً من $340 — لا تفوّت الفرصة',
     heroBadge:'الوصول للمنطقة الآمنة • خبرة الحيتان في التداول',
-    heroSub:'أنت تضع أول خطوة في المنطقة الآمنة في مجال الأسواق المالية — كل ما لا تعرفه تجده هنا: توصيات، بوتات، مؤشرات، ونخبة متداولين أشد قرباً لصناع السوق والقرارات. نحن هنا نوجّهك لأفضل منصات التمويل بقيم حساب من $2,000 حتى $300,000 جاهز بدون اختبار وبدون شروط مخفية. انضم إلى جزيرة الحيتان واكتسب الخبرة الحقيقية.',
+    heroSub:'نحن لسنا منصة تداول، بل أداة وخدمات مساعدة تدعم المتداولين في الأسواق المالية: توصيات، بوتات، مؤشرات، وتوجيه من نخبة متداولين أشد قرباً لصناع السوق والقرارات. نساعدك في التوجّه لأفضل منصات التمويل الخارجية بقيم حساب من $2,000 حتى $300,000 جاهز بدون اختبار وبدون شروط مخفية. انضم إلى جزيرة الحيتان واكتسب الخبرة الحقيقية.',
     hCta1:'ابدأ الآن',hCta2:'اكتشف خدماتنا',
     heroStats:[{num:'+100K',lbl:'متداول نشط'},{num:'$25M+',lbl:'حجم التداول'},{num:'8+',lbl:'شراكات رسمية'},{num:'24/7',lbl:'دعم مستمر'}],
     cdLabel:'العرض ينتهي خلال',tLbls:['يوم','ساعة','دقيقة','ثانية'],
@@ -1444,14 +1649,18 @@ const T={
     bpDesc:'نعمل على مشروع كبير جداً سيغيّر مفهوم التداول للعرب والعالم — ترقّب الإعلان قريباً!',
     stats:[{i:'fa-users',n:'+100,000',l:'متداول متصل بمجتمعنا'},{i:'fa-sack-dollar',n:'$50M+',l:'حجم التداول مع مجتمعنا'},{i:'fa-handshake',n:'10+',l:'شراكات مالية عديدة'},{i:'fa-earth-africa',n:'MENA+',l:'تغطية الخليج والغرب'}],
     parEye:'شركاؤنا',parTitle:'شراكات مع <span>منصات عالمية</span>',parDesc:'عملنا مع أبرز المنصات المالية العالمية عبر مسيرينا المتميزين',
-    footAbout:'منصة متخصصة في التداول الاحترافي وتقديم الخدمات المالية المتكاملة للمتداولين العرب والعالميين',
+    footAbout:'أداة وخدمات مساعدة متخصصة تدعم المتداولين العرب والعالميين في الأسواق المالية عبر التوصيات والتوجيه والتعليم',
     footCols:[],
     allRights:'جميع الحقوق محفوظة.',
     disclaimer:'التداول ينطوي على مخاطر. يُرجى التداول بمسؤولية.',
     refBadge:'برنامج الإحالة',
-    refTitle:'اشتراك مجاني مقابل الإحالة',
-    refDesc:'نقدم اشتراكاً مجانياً لكل من يحيل 5000 شخص حقيقي إلى منصتنا. شارك رابطك الخاص وابدأ الآن!',
-    refCTA:'ابدأ الإحالة الآن',
+    refTitle:'اربح عمولة مقابل كل إحالة',
+    refDesc:'شارك رابطك الخاص واربح 15% من قيمة كل اشتراك يتم عبر إحالتك — مدى الحياة.',
+    refCTA:'احصل على رابط الإحالة',
+    refRateEveryoneLbl:'لكل مستخدم',
+    refRateCreatorLbl:'لصناع المحتوى والمدونين',
+    refCreatorNote:'هل أنت صانع محتوى أو مدوّن أو مؤثر؟ راسلنا لتفعيل نسبة 20% الخاصة بك',
+    refCreatorCTA:'تواصل معنا كصانع محتوى',
     donTitle:'ادعم مجتمع الحيتان',
     donDesc:'إذا استفدت من محتوانا، يمكنك دعمنا بأي مبلغ تراه مناسباً.',
     donCTA:'تبرع الآن',
@@ -1479,6 +1688,52 @@ const T={
     redotNoAcc:'إذا لم يكن لديك حساب RedotPay:',
     redotNote:'بعد الدفع راسلنا على تيليغرام بدليل الدفع للانضمام.',
     payGenNote:'سيتم مراسلتكم بعد الدفع مباشرة<br>في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>',
+    payModalTitle2:'إتمام الدفع',
+    payInstructions:'اضغط على زر الدفع أدناه لإتمام عملية الدفع بالعملات الرقمية بأمان عبر NOWPayments، ثم اضغط "تم الدفع" لإخبار فريقنا حتى نقوم بتفعيل حسابك.',
+    markPaidBtn:'تم الدفع',
+    payPendingTitle:'جاري التأكد من اشتراككم...',
+    payPendingDesc1:'يتم العمل على تفعيل حسابكم من قِبل فريقنا حالياً.',
+    payPendingDesc2:'هذه العملية يدوية ويقوم بها موظفونا مباشرة، وقد تستغرق بعض الوقت — سنقوم بتفعيل اشتراككم في أقرب فرصة.',
+    payPendingContact:'لأي استفسار راسلنا على <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">تيليغرام</a>',
+    payActiveTitle:'اشتراكك مُفعَّل',
+    payActiveDesc:'أنت الآن عضو في جزيرة الحيتان — استمتع بكل الخدمات.',
+    payActiveSinceLbl:'مفعّل منذ',
+    payActiveUntilLbl:'صالح حتى',
+    accModalTitle:'حسابي',
+    accTabOverview:'نظرة عامة',
+    accTabReferral:'الإحالة',
+    accTabWithdraw:'السحب',
+    accSubActiveTitle:'اشتراكك مُفعَّل',
+    accSubActiveSince:'مفعّل منذ',
+    accSubActiveUntil:'صالح حتى',
+    accSubNoneTitle:'لا يوجد اشتراك نشط',
+    accSubNoneDesc:'اشترك الآن للوصول إلى كل خدمات جزيرة الحيتان',
+    accInfoEmail:'البريد الإلكتروني',
+    accInfoPhone:'الهاتف',
+    accInfoCountry:'البلد',
+    accInfoCity:'المدينة',
+    accInfoDob:'تاريخ الميلاد',
+    accRefIntro:'شارك رابطك الخاص واربح عمولة عن كل اشتراك يتم عبره.',
+    accRefRate:'نسبتك',
+    accRefCount:'عدد الإحالات',
+    accRefEarnings:'إجمالي الأرباح',
+    accRefAvailable:'الرصيد المتاح',
+    accRefProgressLbl:'{n} من 200 إحالة للترقية التلقائية إلى 20%',
+    wdAddressLbl:'عنوان USDT الخاص بك',
+    wdNetworkLbl:'الشبكة',
+    wdAmountLbl:'المبلغ ($)',
+    wdNote:'الحد الأدنى للسحب 100$ — رسوم العملية 5% من مبلغ السحب',
+    wdSubmitBtn:'طلب سحب',
+    wdNoHistory:'لا توجد طلبات سحب سابقة',
+    wdStatusPending:'قيد المعالجة',
+    wdStatusPaid:'تم الدفع',
+    wdSuccess:'تم إرسال طلب السحب بنجاح',
+    wdErrGeneric:'حدث خطأ، حاول مرة أخرى',
+    wdErr_address_required:'يرجى إدخال عنوان المحفظة',
+    wdErr_invalid_network:'يرجى اختيار الشبكة الصحيحة',
+    wdErr_invalid_amount:'المبلغ غير صحيح',
+    wdErr_below_minimum:'الحد الأدنى للسحب هو 100$',
+    wdErr_insufficient_balance:'الرصيد المتاح غير كافٍ',
     binanceStep1:'افتح تطبيق <strong>Binance</strong> وادخل على Binance Pay',
     binanceStep2:'اضغط على <strong>إرسال</strong> وابحث بالمعرف أدناه',
     binanceStep3:'أرسل المبلغ ثم راسلنا على تيليغرام بدليل الدفع',
@@ -1555,6 +1810,11 @@ const T={
     adminColDate:'تاريخ التسجيل',
     adminColStatus:'حالة الاشتراك',
     adminActivate:'تفعيل الاشتراك',
+    adminColReferrals:'الإحالات / الأرباح',
+    adminColCreator:'صانع محتوى',
+    adminCreatorOn:'إلغاء صفة صانع المحتوى',
+    adminCreatorOff:'تفعيل صفة صانع المحتوى',
+    adminPendingPayment:'بانتظار التحقق من الدفع',
     adminDeactivate:'إلغاء التفعيل',
     adminClose:'إغلاق',
     adminTabUsers:'المستخدمون',
@@ -1582,16 +1842,37 @@ const T={
     setFundedMinLbl:'الحد الأدنى',
     setFundedMaxLbl:'الحد الأقصى',
     setSaveBtn:'حفظ الإعدادات',
+    setSubsClosedLbl:'إغلاق الاشتراكات مؤقتاً',
+    setSubsClosedHint:'عند التفعيل، يظهر للزوار أن الاشتراكات مغلقة حالياً بدل عرض الأسعار وزر الاشتراك',
+    setPresaleGroupLbl:'إعلان البيع المسبق لعملتنا الرقمية',
+    setPresaleEnabledLbl:'تفعيل إعلان البيع المسبق',
+    setPresaleEnabledHint:'يظهر إعلان البيع المسبق في الموقع بالمعلومات أدناه',
+    setPresaleLaunchedLbl:'تم إطلاق العملة',
+    setPresaleLaunchedHint:'عند التفعيل، يتحول الإعلان إلى "تم الإطلاق" بدل رابط البيع المسبق',
+    setPresaleLinkLbl:'رابط البيع المسبق',
+    setPresaleSymbolLbl:'رمز العملة',
+    setPresaleContractLbl:'عنوان العقد',
+    setPresaleNetworkLbl:'الشبكة',
+    setPresaleTokenomicsLbl:'Tokenomics ومعلومات إضافية',
+    presaleLiveTitle:'البيع المسبق لعملتنا الرقمية مُتاح الآن',
+    presaleLaunchedTitle:'تم إطلاق عملتنا الرقمية',
+    presaleSymbolLbl:'الرمز',
+    presaleNetworkLbl:'الشبكة',
+    presaleContractLbl:'عنوان العقد',
+    presaleJoinBtn:'شارك في البيع المسبق',
+    presaleViewBtn:'عرض العملة',
+    subsClosedTitle:'الاشتراكات مغلقة في الفترة الحالية',
+    subsClosedSub:'ابقوا على اطلاع دائم عبر حساباتنا الرسمية لتجنب الضغط عند إعادة فتح الاشتراكات',
     setSaveSuccess:'تم حفظ الإعدادات بنجاح',
     setSaveError:'تعذّر حفظ الإعدادات، حاول مرة أخرى'
   },
   en:{
     dir:'ltr',langBtn:'العربية',whaleBtn:'Become a Whale',
-    brandTag:'Your Professional Trading Platform',
+    brandTag:'Your Support Tool for Traders in Financial Markets',
     nav:['Offers','Services','Stats','Policy'],
     promo:'Exclusive Offer — |75% OFF| Whale Island Package! Price |$85| instead of $340 — Do not miss out',
     heroBadge:'Access the Safe Zone • Whale-Level Trading Expertise',
-    heroSub:'You are taking your first step into the safe zone of financial markets — everything you need is here: signals, bots, indicators, and elite traders closest to market makers. We guide you to the best funding platforms from $2,000 to $300,000 — ready with no challenge and no hidden conditions. Join Whale Island and gain real expertise.',
+    heroSub:'We are not a trading platform — we are a support tool and set of services that help traders in financial markets: signals, bots, indicators, and guidance from elite traders closest to market makers. We help direct you to the best external funding platforms with account sizes from $2,000 to $300,000 — ready with no challenge and no hidden conditions. Join Whale Island and gain real expertise.',
     hCta1:'Start Now',hCta2:'Explore Services',
     heroStats:[{num:'+100K',lbl:'Active Traders'},{num:'$25M+',lbl:'Trading Volume'},{num:'8+',lbl:'Partnerships'},{num:'24/7',lbl:'Support'}],
     cdLabel:'Offer Ends In',tLbls:['Days','Hours','Mins','Secs'],
@@ -1658,14 +1939,18 @@ const T={
     bpDesc:'We are building a massive project that will change trading for the Arab world and beyond — stay tuned!',
     stats:[{i:'fa-users',n:'+100,000',l:'Traders connected to our community'},{i:'fa-sack-dollar',n:'$50M+',l:'Trading volume with our community'},{i:'fa-handshake',n:'10+',l:'Financial partnerships'},{i:'fa-earth-africa',n:'MENA+',l:'Gulf & worldwide coverage'}],
     parEye:'Partners',parTitle:'Partnerships with <span>Global Platforms</span>',parDesc:"We have partnered with leading global financial platforms through our outstanding ambassadors",
-    footAbout:'A platform specialized in professional trading and comprehensive financial services for Arab and global traders',
+    footAbout:'A support tool and set of services that help Arab and global traders in financial markets through signals, guidance, and education',
     footCols:[],
     allRights:'All rights reserved.',
     disclaimer:'Trading involves risk. Please trade responsibly.',
     refBadge:'Referral Program',
-    refTitle:'Free Subscription for Referrals',
-    refDesc:'We offer a free subscription for every 5,000 genuine referrals. Share your link and start earning now!',
-    refCTA:'Start Referring Now',
+    refTitle:'Earn Commission for Every Referral',
+    refDesc:'Share your unique link and earn 15% of every subscription made through your referral — for life.',
+    refCTA:'Get Your Referral Link',
+    refRateEveryoneLbl:'For everyone',
+    refRateCreatorLbl:'For content creators & bloggers',
+    refCreatorNote:'Are you a content creator, blogger, or influencer? Contact us to activate your 20% rate',
+    refCreatorCTA:'Contact us as a creator',
     donTitle:'Support Whale Target',
     donDesc:'If you have benefited from our content, you can support us with any amount you see fit.',
     donCTA:'Donate Now',
@@ -1693,6 +1978,52 @@ const T={
     redotNoAcc:'If you do not have a RedotPay account:',
     redotNote:'After payment, message us on Telegram with payment proof to join.',
     payGenNote:'You will be contacted immediately after payment<br>If you face any issue <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">contact us on Telegram</a>',
+    payModalTitle2:'Complete Payment',
+    payInstructions:'Click the payment button below to securely pay with crypto via NOWPayments, then click "I have Paid" to let our team know so we can activate your account.',
+    markPaidBtn:'I have Paid',
+    payPendingTitle:'Verifying your subscription...',
+    payPendingDesc1:'Our team is currently working on activating your account.',
+    payPendingDesc2:'This is a manual process handled directly by our staff and may take some time — we will activate your subscription as soon as possible.',
+    payPendingContact:'For any inquiry, <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">contact us on Telegram</a>',
+    payActiveTitle:'Your Subscription is Active',
+    payActiveDesc:'You are now a Whale Island member — enjoy all the services.',
+    payActiveSinceLbl:'Active since',
+    payActiveUntilLbl:'Valid until',
+    accModalTitle:'My Account',
+    accTabOverview:'Overview',
+    accTabReferral:'Referral',
+    accTabWithdraw:'Withdraw',
+    accSubActiveTitle:'Your Subscription is Active',
+    accSubActiveSince:'Active since',
+    accSubActiveUntil:'Valid until',
+    accSubNoneTitle:'No Active Subscription',
+    accSubNoneDesc:'Subscribe now to access all Whale Island services',
+    accInfoEmail:'Email',
+    accInfoPhone:'Phone',
+    accInfoCountry:'Country',
+    accInfoCity:'City',
+    accInfoDob:'Date of Birth',
+    accRefIntro:'Share your unique link and earn a commission on every subscription made through it.',
+    accRefRate:'Your Rate',
+    accRefCount:'Referral Count',
+    accRefEarnings:'Total Earnings',
+    accRefAvailable:'Available Balance',
+    accRefProgressLbl:'{n} of 200 referrals to auto-upgrade to 20%',
+    wdAddressLbl:'Your USDT Address',
+    wdNetworkLbl:'Network',
+    wdAmountLbl:'Amount ($)',
+    wdNote:'Minimum withdrawal is $100 — a 5% fee applies to the withdrawal amount',
+    wdSubmitBtn:'Request Withdrawal',
+    wdNoHistory:'No previous withdrawal requests',
+    wdStatusPending:'Pending',
+    wdStatusPaid:'Paid',
+    wdSuccess:'Withdrawal request submitted successfully',
+    wdErrGeneric:'Something went wrong, please try again',
+    wdErr_address_required:'Please enter your wallet address',
+    wdErr_invalid_network:'Please select a valid network',
+    wdErr_invalid_amount:'Invalid amount',
+    wdErr_below_minimum:'Minimum withdrawal is $100',
+    wdErr_insufficient_balance:'Insufficient available balance',
     binanceStep1:'Open the <strong>Binance</strong> app and go to Binance Pay',
     binanceStep2:'Tap <strong>Send</strong> and search for the ID below',
     binanceStep3:'Send the amount, then message us on Telegram with proof of payment',
@@ -1769,6 +2100,11 @@ const T={
     adminColDate:'Registered On',
     adminColStatus:'Subscription Status',
     adminActivate:'Activate Subscription',
+    adminColReferrals:'Referrals / Earnings',
+    adminColCreator:'Content Creator',
+    adminCreatorOn:'Remove Creator Status',
+    adminCreatorOff:'Mark as Content Creator',
+    adminPendingPayment:'Awaiting Payment Verification',
     adminDeactivate:'Deactivate',
     adminClose:'Close',
     adminTabUsers:'Users',
@@ -1796,6 +2132,27 @@ const T={
     setFundedMinLbl:'Minimum',
     setFundedMaxLbl:'Maximum',
     setSaveBtn:'Save Settings',
+    setSubsClosedLbl:'Temporarily Close Subscriptions',
+    setSubsClosedHint:'When enabled, visitors see that subscriptions are currently closed instead of pricing and the subscribe button',
+    setPresaleGroupLbl:'Our Token Presale Announcement',
+    setPresaleEnabledLbl:'Enable Presale Announcement',
+    setPresaleEnabledHint:'Shows the presale announcement on the site with the info below',
+    setPresaleLaunchedLbl:'Token Has Launched',
+    setPresaleLaunchedHint:'When enabled, the announcement switches to "Launched" instead of the presale link',
+    setPresaleLinkLbl:'Presale Link',
+    setPresaleSymbolLbl:'Token Symbol',
+    setPresaleContractLbl:'Contract Address',
+    setPresaleNetworkLbl:'Network',
+    setPresaleTokenomicsLbl:'Tokenomics & Additional Info',
+    presaleLiveTitle:'Our Token Presale Is Now Live',
+    presaleLaunchedTitle:'Our Token Has Launched',
+    presaleSymbolLbl:'Symbol',
+    presaleNetworkLbl:'Network',
+    presaleContractLbl:'Contract Address',
+    presaleJoinBtn:'Join the Presale',
+    presaleViewBtn:'View Token',
+    subsClosedTitle:'Subscriptions Are Currently Closed',
+    subsClosedSub:'Stay tuned on our official accounts to avoid missing out when subscriptions reopen',
     setSaveSuccess:'Settings saved successfully',
     setSaveError:'Could not save settings, please try again'
   }
@@ -1980,6 +2337,66 @@ function render(){
       }
     }
   }
+  // presale / token announcement
+  if(document.getElementById('presaleSection')){
+    const p=siteSettings.presale||{};
+    const sec=document.getElementById('presaleSection');
+    if(!p.enabled){
+      sec.style.display='none';
+    } else {
+      sec.style.display='block';
+      const ctaBtn=document.getElementById('presaleCtaBtn');
+      const tokWrap=document.getElementById('presaleTokenomics');
+      if(p.launched){
+        document.getElementById('presaleTitle').textContent=t.presaleLaunchedTitle;
+        let details=`${t.presaleSymbolLbl}: <b>${escapeHtml(p.symbol||'—')}</b><br>${t.presaleNetworkLbl}: <b>${escapeHtml(p.network||'—')}</b>`;
+        if(p.contract) details+=`<br>${t.presaleContractLbl}: <b style="word-break:break-all">${escapeHtml(p.contract)}</b>`;
+        document.getElementById('presaleDetails').innerHTML=details;
+        if(p.link){
+          ctaBtn.style.display='inline-block';
+          ctaBtn.href=p.link;
+          ctaBtn.textContent=t.presaleViewBtn;
+        } else {
+          ctaBtn.style.display='none';
+        }
+      } else {
+        document.getElementById('presaleTitle').textContent=t.presaleLiveTitle;
+        let details='';
+        if(p.symbol) details+=`${t.presaleSymbolLbl}: <b>${escapeHtml(p.symbol)}</b><br>`;
+        if(p.network) details+=`${t.presaleNetworkLbl}: <b>${escapeHtml(p.network)}</b>`;
+        document.getElementById('presaleDetails').innerHTML=details;
+        if(p.link){
+          ctaBtn.style.display='inline-block';
+          ctaBtn.href=p.link;
+          ctaBtn.textContent=t.presaleJoinBtn;
+        } else {
+          ctaBtn.style.display='none';
+        }
+      }
+      if(p.tokenomics){
+        tokWrap.style.display='block';
+        tokWrap.textContent=p.tokenomics;
+      } else {
+        tokWrap.style.display='none';
+      }
+    }
+  }
+  // subscriptions closed
+  if(document.getElementById('offersGrid')){
+    const closedEl=document.getElementById('subsClosedNotice');
+    const gridEl=document.getElementById('offersGrid');
+    if(siteSettings.subscriptionsClosed){
+      if(closedEl){
+        closedEl.style.display='block';
+        document.getElementById('subsClosedTitle').textContent=t.subsClosedTitle;
+        document.getElementById('subsClosedSub').textContent=t.subsClosedSub;
+      }
+      gridEl.style.display='none';
+    } else {
+      if(closedEl) closedEl.style.display='none';
+      gridEl.style.display='grid';
+    }
+  }
   // policy section
   if(t.policy){
     document.getElementById('polEye').textContent=t.polEye;
@@ -1999,40 +2416,46 @@ function render(){
     document.getElementById('refTitle').textContent=t.refTitle;
     document.getElementById('refDesc').textContent=t.refDesc;
     document.getElementById('refCTA').textContent=t.refCTA;
+    document.getElementById('refRateEveryoneLbl').textContent=t.refRateEveryoneLbl;
+    document.getElementById('refRateCreatorLbl').textContent=t.refRateCreatorLbl;
+    document.getElementById('refCreatorNote').textContent=t.refCreatorNote;
+    document.getElementById('refCreatorCTA').textContent=t.refCreatorCTA;
     document.getElementById('donTitle').textContent=t.donTitle;
     document.getElementById('donDesc').textContent=t.donDesc;
     document.getElementById('donCTA').textContent=t.donCTA;
   }
   // payment modal
   if(document.getElementById('payModalTitle')){
-    document.getElementById('payModalTitle').textContent=t.payModalTitle;
-    document.getElementById('payUSDTBtn').textContent=t.payUSDTBtn;
-    if(document.getElementById('payBinanceBtn')){
-      document.getElementById('payBinanceBtn').textContent=t.payBinanceBtn;
-    }
-    document.getElementById('payKASTBtn').textContent=t.payKASTBtn;
-    document.getElementById('payRedotBtn').textContent=t.payRedotBtn;
+    document.getElementById('payModalTitle').textContent=t.payModalTitle2;
+    document.getElementById('payInstructions').textContent=t.payInstructions;
+    document.getElementById('markPaidBtn').textContent=t.markPaidBtn;
     document.getElementById('payGenNote').innerHTML=t.payGenNote;
-    document.getElementById('binanceStep1').innerHTML=t.binanceStep1;
-    document.getElementById('binanceStep2').innerHTML=t.binanceStep2;
-    document.getElementById('binanceStep3').innerHTML=t.binanceStep3;
-    document.getElementById('binanceIdLabel').textContent=t.binanceIdLabel;
-    document.getElementById('binanceCopied').textContent=t.copyBtnText;
-    document.getElementById('binanceNoteText').innerHTML=t.binanceNoteText;
-    document.getElementById('kastStep1').innerHTML=t.kastStep1;
-    document.getElementById('kastStep2').innerHTML=t.kastStep2;
-    document.getElementById('kastStep3').innerHTML=t.kastStep3;
-    document.getElementById('kastIdLabel').textContent=t.kastIdLabel;
-    document.getElementById('kastCopied').textContent=t.copyBtnText;
-    document.getElementById('kastRegisterLink').textContent=t.kastRegisterLink;
-    document.getElementById('kastNoteText').innerHTML=t.kastNoteText;
-    document.getElementById('redotStep1').innerHTML=t.redotStep1;
-    document.getElementById('redotStep2').innerHTML=t.redotStep2;
-    document.getElementById('redotStep3').innerHTML=t.redotStep3;
-    document.getElementById('redotIdLabel').textContent=t.redotIdLabel;
-    document.getElementById('redotCopied').textContent=t.copyBtnText;
-    document.getElementById('redotRegisterLink').textContent=t.redotRegisterLink;
-    document.getElementById('redotNoteText').innerHTML=t.redotNoteText;
+    document.getElementById('payPendingTitle').textContent=t.payPendingTitle;
+    document.getElementById('payPendingDesc1').textContent=t.payPendingDesc1;
+    document.getElementById('payPendingDesc2').textContent=t.payPendingDesc2;
+    document.getElementById('payPendingContact').innerHTML=t.payPendingContact;
+    document.getElementById('payActiveTitle').textContent=t.payActiveTitle;
+    document.getElementById('payActiveDesc').textContent=t.payActiveDesc;
+    document.getElementById('payActiveSinceLbl').textContent=t.payActiveSinceLbl;
+    document.getElementById('payActiveUntilLbl').textContent=t.payActiveUntilLbl;
+  }
+  // account modal
+  if(document.getElementById('accModalTitle')){
+    document.getElementById('accModalTitle').textContent=t.accModalTitle;
+    document.getElementById('accTabOverviewBtn').textContent=t.accTabOverview;
+    document.getElementById('accTabReferralBtn').textContent=t.accTabReferral;
+    document.getElementById('accTabWithdrawBtn').textContent=t.accTabWithdraw;
+    document.getElementById('accRefIntro').textContent=t.accRefIntro;
+    document.getElementById('wdAddressLbl').textContent=t.wdAddressLbl;
+    document.getElementById('wdNetworkLbl').textContent=t.wdNetworkLbl;
+    document.getElementById('wdAmountLbl').textContent=t.wdAmountLbl;
+    document.getElementById('wdNote').textContent=t.wdNote;
+    document.getElementById('wdSubmitBtn').textContent=t.wdSubmitBtn;
+    if(currentUser){
+      if(accountActiveTab==='overview') renderAccountOverview();
+      if(accountActiveTab==='referral') renderAccountReferral();
+      if(accountActiveTab==='withdraw') renderAccountWithdraw();
+    }
   }
   // account / auth / admin UI
   updateAccountUI();
@@ -2043,21 +2466,57 @@ function render(){
 }
 
 // ══ PAYMENT MODAL ══
+let paymentPollInterval=null;
+function renderPayModalState(){
+  const d=document.getElementById('payStateDefault');
+  const p=document.getElementById('payStatePending');
+  const a=document.getElementById('payStateActive');
+  d.style.display='none'; p.style.display='none'; a.style.display='none';
+  clearInterval(paymentPollInterval);
+
+  if(currentUser && currentUser.subscriptionActive){
+    a.style.display='block';
+    const fmt=(ts)=>ts?new Date(ts).toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'}):'—';
+    document.getElementById('payActiveSinceVal').textContent=fmt(currentUser.subscriptionActivatedAt);
+    document.getElementById('payActiveUntilVal').textContent=fmt(currentUser.subscriptionExpiresAt);
+  } else if(currentUser && currentUser.paymentStatus==='pending_verification'){
+    p.style.display='block';
+    paymentPollInterval=setInterval(async ()=>{
+      await refreshCurrentUser();
+      if(currentUser && currentUser.subscriptionActive){
+        renderPayModalState();
+        updateAccountUI();
+      }
+    },15000);
+  } else {
+    d.style.display='block';
+  }
+}
 function openPayModal(){
   document.getElementById('payModal').classList.add('open');
   document.body.style.overflow='hidden';
+  refreshCurrentUser().then(renderPayModalState);
 }
 function closePayModal(){
   document.getElementById('payModal').classList.remove('open');
   document.body.style.overflow='';
-  // hide all info boxes
-  document.querySelectorAll('.pay-info-box').forEach(el=>el.classList.remove('visible'));
+  clearInterval(paymentPollInterval);
 }
-function togglePayInfo(id){
-  const box=document.getElementById(id);
-  const wasVisible=box.classList.contains('visible');
-  document.querySelectorAll('.pay-info-box').forEach(el=>el.classList.remove('visible'));
-  if(!wasVisible) box.classList.add('visible');
+async function handleMarkPaid(){
+  const token=getToken();
+  if(!token) return;
+  const btn=document.getElementById('markPaidBtn');
+  btn.disabled=true;
+  try{
+    await fetch('/api/mark-paid',{method:'POST',headers:{Authorization:'Bearer '+token}});
+    await refreshCurrentUser();
+    renderPayModalState();
+    updateAccountUI();
+  }catch(err){
+    /* silent — user can retry */
+  }finally{
+    btn.disabled=false;
+  }
 }
 function copyToClip(text,btnId){
   navigator.clipboard.writeText(text).then(()=>{
@@ -2080,6 +2539,9 @@ document.getElementById('payModal').addEventListener('click',function(e){
 });
 document.getElementById('contactModal').addEventListener('click',function(e){
   if(e.target===this) closeContactModal();
+});
+document.getElementById('accountModal').addEventListener('click',function(e){
+  if(e.target===this) closeAccountModal();
 });
 // Legacy countdown stub (no-op)
 function updateCountdown(){}
@@ -2223,6 +2685,7 @@ async function handleLoginSubmit(e){
     if(!res.ok){ showAuthError(t[authErrKeyFor(data.error)]); return; }
     setToken(data.token);
     currentUser=data.user;
+    await refreshCurrentUser();
     onAuthSuccessProceed();
   }catch(err){
     showAuthError(t.authErrNetwork||t.authErrCredentials);
@@ -2255,9 +2718,10 @@ async function handleRegisterSubmit(e){
 
   setAuthLoading('registerForm',true);
   try{
+    const refCode=(new URLSearchParams(window.location.search)).get('ref')||getStoredRefCode();
     const res=await fetch('/api/register',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email,password:pass,dob,country,city,phone})
+      body:JSON.stringify({email,password:pass,dob,country,city,phone,ref:refCode})
     });
     const data=await res.json();
     if(!res.ok){
@@ -2267,6 +2731,7 @@ async function handleRegisterSubmit(e){
     }
     setToken(data.token);
     currentUser=data.user;
+    await refreshCurrentUser();
     showAuthSuccess(email,pass);
   }catch(err){
     showAuthError(t.authErrNetwork||t.authErrCredentials);
@@ -2308,10 +2773,10 @@ function updateAccountUI(){
   const t=T[lang];
   let html;
   if(currentUser){
-    html=`<div class="account-pill" title="${escapeHtml(currentUser.email)}">
+    html=`<div class="account-pill" title="${escapeHtml(currentUser.email)}" onclick="openAccountModal(event)">
       <span class="account-dot ${currentUser.subscriptionActive?'active':'inactive'}"></span>
       <span class="account-email-text">${escapeHtml(currentUser.email)}</span>
-      <button class="account-logout-btn" onclick="logoutUser()" title="${escapeHtml(t.logoutBtn)}"><i class="fa-solid fa-power-off"></i></button>
+      <button class="account-logout-btn" onclick="event.stopPropagation();logoutUser()" title="${escapeHtml(t.logoutBtn)}"><i class="fa-solid fa-power-off"></i></button>
     </div>`;
   } else {
     html=`<button class="btn-login-nav" onclick="openAuthModal()">${escapeHtml(t.loginBtn)}</button>`;
@@ -2320,6 +2785,148 @@ function updateAccountUI(){
   const b=document.getElementById('mobileAccountArea');
   if(a) a.innerHTML=html;
   if(b) b.innerHTML=html;
+}
+
+// ══ ACCOUNT MODAL ══
+let accountActiveTab='overview';
+function openAccountModal(e){
+  if(e) e.stopPropagation();
+  if(!currentUser){ openAuthModal(); return; }
+  document.getElementById('accountModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  refreshCurrentUser().then(()=>{ switchAccountTab('overview'); });
+}
+function closeAccountModal(){
+  document.getElementById('accountModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function openReferralCta(){
+  if(currentUser){ openAccountModal(); switchAccountTab('referral'); }
+  else openAuthModal();
+}
+function switchAccountTab(tab){
+  accountActiveTab=tab;
+  document.getElementById('accTabOverviewBtn').classList.toggle('active',tab==='overview');
+  document.getElementById('accTabReferralBtn').classList.toggle('active',tab==='referral');
+  document.getElementById('accTabWithdrawBtn').classList.toggle('active',tab==='withdraw');
+  document.getElementById('accOverviewPanel').style.display=tab==='overview'?'block':'none';
+  document.getElementById('accReferralPanel').style.display=tab==='referral'?'block':'none';
+  document.getElementById('accWithdrawPanel').style.display=tab==='withdraw'?'block':'none';
+  if(tab==='overview') renderAccountOverview();
+  if(tab==='referral') renderAccountReferral();
+  if(tab==='withdraw') renderAccountWithdraw();
+}
+function renderAccountOverview(){
+  if(!currentUser) return;
+  const t=T[lang];
+  const fmt=(ts)=>ts?new Date(ts).toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'}):'—';
+  const subBox=document.getElementById('accSubBox');
+  if(currentUser.subscriptionActive){
+    subBox.innerHTML=`<div class="acc-sub-box-title"><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> ${escapeHtml(t.accSubActiveTitle)}</div>
+      <div class="acc-sub-box-sub">${escapeHtml(t.accSubActiveSince)}: <b>${fmt(currentUser.subscriptionActivatedAt)}</b> — ${escapeHtml(t.accSubActiveUntil)}: <b>${fmt(currentUser.subscriptionExpiresAt)}</b></div>`;
+  } else if(currentUser.paymentStatus==='pending_verification'){
+    subBox.innerHTML=`<div class="acc-sub-box-title"><i class="fa-solid fa-circle-notch" style="color:var(--accent)"></i> ${escapeHtml(t.payPendingTitle)}</div>
+      <div class="acc-sub-box-sub">${escapeHtml(t.payPendingDesc1)}</div>`;
+  } else {
+    subBox.innerHTML=`<div class="acc-sub-box-title"><i class="fa-solid fa-circle-xmark" style="color:var(--gray)"></i> ${escapeHtml(t.accSubNoneTitle)}</div>
+      <div class="acc-sub-box-sub">${escapeHtml(t.accSubNoneDesc)}</div>`;
+  }
+  const grid=document.getElementById('accInfoGrid');
+  const items=[
+    [t.accInfoEmail,currentUser.email],
+    [t.accInfoPhone,currentUser.phone||'—'],
+    [t.accInfoCountry,currentUser.country||'—'],
+    [t.accInfoCity,currentUser.city||'—'],
+    [t.accInfoDob,currentUser.dob||'—'],
+  ];
+  grid.innerHTML=items.map(([lbl,val])=>`<div class="acc-info-item"><div class="acc-info-lbl">${escapeHtml(lbl)}</div><div class="acc-info-val">${escapeHtml(String(val))}</div></div>`).join('');
+}
+function renderAccountReferral(){
+  if(!currentUser) return;
+  const t=T[lang];
+  const link=window.location.origin+window.location.pathname+'?ref='+encodeURIComponent(currentUser.referralCode||'');
+  document.getElementById('accRefLinkInput').value=link;
+  document.getElementById('accRefStats').innerHTML=`
+    <div class="acc-ref-stat"><div class="acc-ref-stat-num">${currentUser.referralRate||15}%</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefRate)}</div></div>
+    <div class="acc-ref-stat"><div class="acc-ref-stat-num">${currentUser.referralCount||0}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefCount)}</div></div>
+    <div class="acc-ref-stat"><div class="acc-ref-stat-num">$${(currentUser.referralEarnings||0).toFixed(2)}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefEarnings)}</div></div>
+    <div class="acc-ref-stat"><div class="acc-ref-stat-num">$${(currentUser.availableBalance||0).toFixed(2)}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefAvailable)}</div></div>
+  `;
+  const progWrap=document.getElementById('accRefProgressWrap');
+  if(!currentUser.isContentCreator && (currentUser.referralCount||0)<200){
+    progWrap.style.display='block';
+    const pct=Math.min(100,Math.round((currentUser.referralCount||0)/200*100));
+    document.getElementById('accRefProgressLbl').textContent=t.accRefProgressLbl.replace('{n}',currentUser.referralCount||0);
+    document.getElementById('accRefProgressFill').style.width=pct+'%';
+  } else {
+    progWrap.style.display='none';
+  }
+}
+function copyReferralLink(){
+  const input=document.getElementById('accRefLinkInput');
+  input.select();
+  navigator.clipboard.writeText(input.value).catch(()=>{document.execCommand('copy');});
+  const btn=document.getElementById('accCopyRefBtn');
+  const orig=btn.innerHTML;
+  btn.innerHTML='<i class="fa-solid fa-check"></i>';
+  setTimeout(()=>{btn.innerHTML=orig;},1800);
+}
+function renderAccountWithdraw(){
+  if(!currentUser) return;
+  const t=T[lang];
+  document.getElementById('accBalanceBox').innerHTML=`
+    <div class="acc-balance-num">$${(currentUser.availableBalance||0).toFixed(2)}</div>
+    <div class="acc-balance-lbl">${escapeHtml(t.accRefAvailable)}</div>
+  `;
+  const hist=document.getElementById('accWithdrawHistory');
+  const list=currentUser.withdrawals||[];
+  if(list.length===0){
+    hist.innerHTML=`<p style="font-size:12.5px;color:var(--gray)">${escapeHtml(t.wdNoHistory)}</p>`;
+  } else {
+    hist.innerHTML=list.slice().reverse().map(w=>{
+      const d=new Date(w.requestedAt).toLocaleDateString(lang==='ar'?'ar-EG':'en-US');
+      return `<div class="acc-withdraw-item">
+        <span>$${w.amount} — ${escapeHtml(w.network)}</span>
+        <span class="acc-withdraw-status ${w.status}">${escapeHtml(w.status==='paid'?t.wdStatusPaid:t.wdStatusPending)}</span>
+        <span style="color:var(--gray)">${d}</span>
+      </div>`;
+    }).join('');
+  }
+}
+async function submitWithdraw(e){
+  e.preventDefault();
+  const t=T[lang];
+  const token=getToken();
+  if(!token) return;
+  const address=document.getElementById('wdAddress').value.trim();
+  const network=document.getElementById('wdNetwork').value;
+  const amount=Number(document.getElementById('wdAmount').value);
+  const btn=document.getElementById('wdSubmitBtn');
+  const msgEl=document.getElementById('wdMsg');
+  msgEl.textContent=''; msgEl.className='contact-form-msg';
+  btn.disabled=true;
+  try{
+    const res=await fetch('/api/withdraw',{
+      method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+      body:JSON.stringify({address,network,amount})
+    });
+    const data=await res.json();
+    if(!res.ok){
+      msgEl.textContent=t['wdErr_'+data.error]||t.wdErrGeneric;
+      msgEl.className='contact-form-msg error';
+      return;
+    }
+    await refreshCurrentUser();
+    renderAccountWithdraw();
+    document.getElementById('withdrawForm').reset();
+    msgEl.textContent=t.wdSuccess;
+    msgEl.className='contact-form-msg success';
+  }catch(err){
+    msgEl.textContent=t.wdErrGeneric;
+    msgEl.className='contact-form-msg error';
+  }finally{
+    btn.disabled=false;
+  }
 }
 
 // ── auth modal static text translation ──
@@ -2433,6 +3040,15 @@ function loadAdminSettingsForm(){
   document.getElementById('setBasePrice').value=cfg.basePrice;
   document.getElementById('setFundedMin').value=cfg.fundedMin;
   document.getElementById('setFundedMax').value=cfg.fundedMax;
+  document.getElementById('setSubsClosed').checked=!!cfg.subscriptionsClosed;
+  const p=cfg.presale||{};
+  document.getElementById('setPresaleEnabled').checked=!!p.enabled;
+  document.getElementById('setPresaleLaunched').checked=!!p.launched;
+  document.getElementById('setPresaleLink').value=p.link||'';
+  document.getElementById('setPresaleSymbol').value=p.symbol||'';
+  document.getElementById('setPresaleContract').value=p.contract||'';
+  document.getElementById('setPresaleNetwork').value=p.network||'';
+  document.getElementById('setPresaleTokenomics').value=p.tokenomics||'';
   document.getElementById('setSaveMsg').textContent='';
   document.getElementById('setSaveMsg').className='contact-form-msg';
 }
@@ -2448,6 +3064,16 @@ async function saveAdminSettings(){
     basePrice:Number(document.getElementById('setBasePrice').value),
     fundedMin:Number(document.getElementById('setFundedMin').value),
     fundedMax:Number(document.getElementById('setFundedMax').value),
+    subscriptionsClosed:document.getElementById('setSubsClosed').checked,
+    presale:{
+      enabled:document.getElementById('setPresaleEnabled').checked,
+      launched:document.getElementById('setPresaleLaunched').checked,
+      link:document.getElementById('setPresaleLink').value.trim(),
+      symbol:document.getElementById('setPresaleSymbol').value.trim(),
+      contract:document.getElementById('setPresaleContract').value.trim(),
+      network:document.getElementById('setPresaleNetwork').value.trim(),
+      tokenomics:document.getElementById('setPresaleTokenomics').value.trim(),
+    },
   };
   const origText=btn.textContent;
   btn.disabled=true;
@@ -2604,6 +3230,22 @@ async function toggleUserSubscription(id){
     }
   }catch(err){ /* silent — admin can retry */ }
 }
+async function toggleContentCreator(id){
+  const token=getAdminToken();
+  if(!token) return;
+  const user=adminUsersCache.find(u=>u.id===id);
+  if(!user) return;
+  try{
+    const res=await fetch('/api/admin-users',{
+      method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+      body:JSON.stringify({email:user.email,action:'toggleContentCreator'})
+    });
+    if(res.status===401){ clearAdminToken(); showAdminLoginView(); return; }
+    const data=await res.json();
+    user.isContentCreator=data.isContentCreator;
+    renderAdminDashboard();
+  }catch(err){ /* silent — admin can retry */ }
+}
 function renderAdminDashboard(){
   const t=T[lang];
   document.getElementById('adminTotalNum').textContent=adminUsersCache.length;
@@ -2625,10 +3267,14 @@ function renderAdminDashboard(){
   wrapEl.style.display='block'; emptyEl.style.display='none';
   tbody.innerHTML=filtered.map(u=>{
     const dateStr=new Date(u.createdAt).toLocaleDateString(lang==='ar'?'ar-EG':'en-US');
-    const statusClass=u.subscriptionActive?'active':'inactive';
-    const statusText=u.subscriptionActive?t.subActive:t.subInactive;
+    let statusClass, statusText;
+    if(u.subscriptionActive){ statusClass='active'; statusText=t.subActive; }
+    else if(u.paymentStatus==='pending_verification'){ statusClass='inactive'; statusText=t.adminPendingPayment; }
+    else { statusClass='inactive'; statusText=t.subInactive; }
     const btnClass=u.subscriptionActive?'to-inactive':'to-active';
     const btnText=u.subscriptionActive?t.adminDeactivate:t.adminActivate;
+    const creatorBtnClass=u.isContentCreator?'to-inactive':'to-active';
+    const creatorBtnText=u.isContentCreator?t.adminCreatorOn:t.adminCreatorOff;
     return `<tr>
       <td>${escapeHtml(u.email)}</td>
       <td>${escapeHtml(u.dob||'-')}</td>
@@ -2637,6 +3283,8 @@ function renderAdminDashboard(){
       <td>${escapeHtml(u.phone||'-')}</td>
       <td>${dateStr}</td>
       <td><span class="admin-badge ${statusClass}">${escapeHtml(statusText)}</span></td>
+      <td>${u.referralCount||0} / $${(u.referralEarnings||0).toFixed(2)}</td>
+      <td><button class="admin-toggle-btn ${creatorBtnClass}" onclick="toggleContentCreator('${u.id}')">${escapeHtml(creatorBtnText)}</button></td>
       <td><button class="admin-toggle-btn ${btnClass}" onclick="toggleUserSubscription('${u.id}')">${escapeHtml(btnText)}</button></td>
     </tr>`;
   }).join('');
@@ -2661,6 +3309,8 @@ function refreshAdminUI(){
   document.getElementById('thPhone').textContent=t.adminColPhone;
   document.getElementById('thDate').textContent=t.adminColDate;
   document.getElementById('thStatus').textContent=t.adminColStatus;
+  document.getElementById('thReferrals').textContent=t.adminColReferrals;
+  document.getElementById('thCreator').textContent=t.adminColCreator;
   document.getElementById('adminTabUsersBtn').textContent=t.adminTabUsers;
   document.getElementById('adminTabMsgsBtn').textContent=t.adminTabMessages;
   document.getElementById('adminMsgTotalLbl').textContent=t.adminTotalMessages;
@@ -2679,6 +3329,18 @@ function refreshAdminUI(){
   document.getElementById('setFundedMinLbl').textContent=t.setFundedMinLbl;
   document.getElementById('setFundedMaxLbl').textContent=t.setFundedMaxLbl;
   document.getElementById('setSaveBtn').textContent=t.setSaveBtn;
+  document.getElementById('setSubsClosedLbl').textContent=t.setSubsClosedLbl;
+  document.getElementById('setSubsClosedHint').textContent=t.setSubsClosedHint;
+  document.getElementById('setPresaleGroupLbl').textContent=t.setPresaleGroupLbl;
+  document.getElementById('setPresaleEnabledLbl').textContent=t.setPresaleEnabledLbl;
+  document.getElementById('setPresaleEnabledHint').textContent=t.setPresaleEnabledHint;
+  document.getElementById('setPresaleLaunchedLbl').textContent=t.setPresaleLaunchedLbl;
+  document.getElementById('setPresaleLaunchedHint').textContent=t.setPresaleLaunchedHint;
+  document.getElementById('setPresaleLinkLbl').textContent=t.setPresaleLinkLbl;
+  document.getElementById('setPresaleSymbolLbl').textContent=t.setPresaleSymbolLbl;
+  document.getElementById('setPresaleContractLbl').textContent=t.setPresaleContractLbl;
+  document.getElementById('setPresaleNetworkLbl').textContent=t.setPresaleNetworkLbl;
+  document.getElementById('setPresaleTokenomicsLbl').textContent=t.setPresaleTokenomicsLbl;
   if(adminActiveTab==='messages' && getAdminToken()){
     renderAdminMessages();
   }
@@ -2792,7 +3454,15 @@ async function submitContactForm(e){
   }
 }
 
+const LS_REFCODE='wt_ref_code';
+function getStoredRefCode(){ return localStorage.getItem(LS_REFCODE)||''; }
+function captureRefCodeFromUrl(){
+  const ref=(new URLSearchParams(window.location.search)).get('ref');
+  if(ref) localStorage.setItem(LS_REFCODE,ref.trim().toUpperCase().slice(0,20));
+}
+
 // ══ INIT ══
+captureRefCodeFromUrl();
 render();
 loadSiteSettings();
 checkAdminRoute();
