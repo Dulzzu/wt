@@ -1,8 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
-
-const YEAR_MS = 365 * 24 * 3600 * 1000;
-const DEFAULT_SETTINGS = { discountEnabled: true, discountPercent: 75, basePrice: 340 };
+import { activateUserSubscription, deactivateUserSubscription } from "./_shared/subscription.mjs";
 
 function verifyAdmin(req, secret) {
   const auth = req.headers.get("authorization") || "";
@@ -24,11 +22,6 @@ function json(obj, status) {
     status,
     headers: { "Content-Type": "application/json" },
   });
-}
-function computeRate(user) {
-  if (user.isContentCreator) return 20;
-  if ((user.referralCount || 0) >= 200) return 20;
-  return 15;
 }
 
 export default async (req) => {
@@ -74,59 +67,24 @@ export default async (req) => {
     }
     const email = String(body.email || "").trim().toLowerCase();
     if (!email) return json({ error: "email_required" }, 400);
-    const user = await users.get(`user:${email}`, { type: "json" });
-    if (!user) return json({ error: "not_found" }, 404);
+    const existing = await users.get(`user:${email}`, { type: "json" });
+    if (!existing) return json({ error: "not_found" }, 404);
 
     const action = String(body.action || "toggleSubscription");
 
     if (action === "toggleContentCreator") {
-      user.isContentCreator = !user.isContentCreator;
-      await users.setJSON(`user:${email}`, user);
-      return json({ isContentCreator: user.isContentCreator }, 200);
+      existing.isContentCreator = !existing.isContentCreator;
+      await users.setJSON(`user:${email}`, existing);
+      return json({ isContentCreator: existing.isContentCreator }, 200);
     }
 
     if (action === "toggleSubscription") {
-      const now = Date.now();
-      const newActive = !user.subscriptionActive;
-
-      if (newActive) {
-        user.subscriptionActive = true;
-        user.subscriptionActivatedAt = now;
-        user.subscriptionExpiresAt = now + YEAR_MS;
-        user.paymentStatus = "active";
-        user.paymentPendingAt = null;
-
-        // credit referral commission once per user, on first activation
-        if (user.referredBy && !user.referralCredited) {
-          try {
-            const { blobs } = await users.list({ prefix: "user:" });
-            const all = await Promise.all(blobs.map((b) => users.get(b.key, { type: "json" })));
-            const referrer = all.find((u) => u && u.referralCode === user.referredBy);
-            if (referrer) {
-              let settings = DEFAULT_SETTINGS;
-              try {
-                const store = getStore("wt-settings");
-                const saved = await store.get("config", { type: "json" });
-                if (saved) settings = { ...DEFAULT_SETTINGS, ...saved };
-              } catch {}
-              const salePrice = settings.discountEnabled
-                ? Math.round(settings.basePrice * (1 - settings.discountPercent / 100))
-                : settings.basePrice;
-              const rate = computeRate(referrer);
-              const commission = Math.round(salePrice * (rate / 100) * 100) / 100;
-              referrer.referralEarnings = (referrer.referralEarnings || 0) + commission;
-              referrer.referralCount = (referrer.referralCount || 0) + 1;
-              await users.setJSON(`user:${referrer.email}`, referrer);
-            }
-          } catch {}
-          user.referralCredited = true;
-        }
-      } else {
-        user.subscriptionActive = false;
-        user.paymentStatus = "none";
-      }
-
-      await users.setJSON(`user:${email}`, user);
+      // Same activation logic used by the automatic NOWPayments webhook,
+      // so a manual admin activation behaves identically (1-year expiry,
+      // one-time referral credit) to an automatic one.
+      const user = existing.subscriptionActive
+        ? await deactivateUserSubscription(email)
+        : await activateUserSubscription(email);
       return json(
         {
           subscriptionActive: user.subscriptionActive,

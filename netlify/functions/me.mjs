@@ -30,6 +30,9 @@ function computeRate(user) {
 function withdrawnTotal(user) {
   return (user.withdrawals || []).reduce((sum, w) => sum + (w.amount || 0), 0);
 }
+function makeReferralCode() {
+  return crypto.randomBytes(5).toString("hex").toUpperCase();
+}
 
 export default async (req) => {
   const auth = req.headers.get("authorization") || "";
@@ -41,6 +44,17 @@ export default async (req) => {
   const users = getStore("wt-users");
   const user = await users.get(`user:${payload.email}`, { type: "json" });
   if (!user) return json({ error: "not_found" }, 404);
+
+  // backfill: accounts created before the referral system existed have no code yet
+  if (!user.referralCode) {
+    user.referralCode = makeReferralCode();
+    if (typeof user.referralCredited === "undefined") user.referralCredited = false;
+    if (typeof user.referralCount === "undefined") user.referralCount = 0;
+    if (typeof user.referralEarnings === "undefined") user.referralEarnings = 0;
+    if (typeof user.isContentCreator === "undefined") user.isContentCreator = false;
+    if (typeof user.withdrawals === "undefined") user.withdrawals = [];
+    await users.setJSON(`user:${payload.email}`, user);
+  }
 
   const rate = computeRate(user);
   const available = Math.max(0, (user.referralEarnings || 0) - withdrawnTotal(user));
