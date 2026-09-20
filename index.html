@@ -1198,24 +1198,29 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 
     <!-- STATE: default — no active sub, no pending payment -->
     <div id="payStateDefault">
-      <h3 id="payModalTitle">اختر طريقة الدفع</h3>
-      <p class="pay-note" style="margin-bottom:16px" id="payInstructions">اضغط على زر الدفع أدناه لإتمام عملية الدفع بالعملات الرقمية، ثم اضغط "تم الدفع" لإخبارنا حتى نفعّل حسابك.</p>
+      <h3 id="payModalTitle">إتمام الدفع</h3>
+      <p class="pay-note" style="margin-bottom:16px" id="payInstructions">اضغط على زر الدفع أدناه، أكمل الدفع بالعملات الرقمية، وسيتم تفعيل حسابك تلقائياً فور تأكيد الدفع — دون الحاجة لأي خطوة إضافية منك.</p>
 
-      <div style="text-align:center;margin-bottom:18px" id="nowPaymentsBtnWrap">
-        <a href="https://nowpayments.io/payment/?iid=6148659401&source=button" target="_blank" rel="noreferrer noopener">
-          <img src="https://nowpayments.io/images/embeds/payments-button-white.svg" alt="Cryptocurrency & Bitcoin payment button by NOWPayments" style="max-width:100%">
-        </a>
-      </div>
+      <button class="btn-offer btn-offer-fill" id="payNowBtn" onclick="handlePayNow()"><i class="fa-solid fa-wallet"></i> <span id="payNowBtnText">الدفع الآن</span></button>
+      <div id="payNowError" class="contact-form-msg error" style="display:none"></div>
 
-      <button class="btn-offer btn-offer-fill" id="markPaidBtn" onclick="handleMarkPaid()">تم الدفع</button>
+      <button class="btn-offer btn-offer-out" id="markPaidBtn" onclick="handleMarkPaid()" style="margin-top:10px">تم الدفع من قبل (تحقق يدوي)</button>
 
       <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:16px;line-height:1.7" id="payGenNote">
-        سيتم مراسلتكم بعد الدفع مباشرة<br>
+        سيتم تفعيل حسابكم تلقائياً بعد تأكيد الدفع<br>
         في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>
       </p>
     </div>
 
-    <!-- STATE: pending verification — user clicked "I've paid", awaiting manual admin activation -->
+    <!-- STATE: checkout — invoice created, waiting for on-chain confirmation -->
+    <div id="payStateCheckout" style="display:none;text-align:center">
+      <div class="pay-pending-spinner"><i class="fa-solid fa-circle-notch"></i></div>
+      <h3 id="payCheckoutTitle" style="margin-top:14px">بانتظار تأكيد الدفع...</h3>
+      <p class="pay-note" id="payCheckoutDesc">فتحنا صفحة الدفع في نافذة جديدة. بعد إتمام الدفع سيتم تفعيل حسابك تلقائياً وستتحدث هذه الصفحة بنفسها.</p>
+      <a href="#" target="_blank" rel="noreferrer noopener" id="payCheckoutReopenLink" class="btn-offer btn-offer-out" style="margin-top:12px;display:inline-block;width:auto;padding:10px 24px">إعادة فتح صفحة الدفع</a>
+    </div>
+
+    <!-- STATE: pending verification — payment reported but not yet confirmed/reviewed -->
     <div id="payStatePending" style="display:none;text-align:center">
       <div class="pay-pending-spinner"><i class="fa-solid fa-circle-notch"></i></div>
       <h3 id="payPendingTitle" style="margin-top:14px">جاري التأكد من اشتراككم...</h3>
@@ -1687,10 +1692,17 @@ const T={
     redotDesc:'أرسل الدفع عبر تطبيق REDOTPAY إلى UID:',
     redotNoAcc:'إذا لم يكن لديك حساب RedotPay:',
     redotNote:'بعد الدفع راسلنا على تيليغرام بدليل الدفع للانضمام.',
-    payGenNote:'سيتم مراسلتكم بعد الدفع مباشرة<br>في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>',
+    payGenNote:'سيتم تفعيل حسابكم تلقائياً بعد تأكيد الدفع<br>في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>',
     payModalTitle2:'إتمام الدفع',
-    payInstructions:'اضغط على زر الدفع أدناه لإتمام عملية الدفع بالعملات الرقمية بأمان عبر NOWPayments، ثم اضغط "تم الدفع" لإخبار فريقنا حتى نقوم بتفعيل حسابك.',
-    markPaidBtn:'تم الدفع',
+    payInstructions:'اضغط على زر الدفع أدناه، أكمل الدفع بالعملات الرقمية عبر NOWPayments، وسيتم تفعيل حسابك تلقائياً فور تأكيد الدفع — دون الحاجة لأي خطوة إضافية منك.',
+    payNowBtnText:'الدفع الآن',
+    payNowErrGeneric:'تعذّر بدء عملية الدفع، حاول مرة أخرى',
+    payNowErr_already_active:'اشتراكك مُفعَّل بالفعل',
+    payNowErr_gateway_not_configured:'بوابة الدفع غير مهيأة حالياً، تواصل معنا',
+    payCheckoutTitle:'بانتظار تأكيد الدفع...',
+    payCheckoutDesc:'فتحنا صفحة الدفع في نافذة جديدة. بعد إتمام الدفع سيتم تفعيل حسابك تلقائياً وستتحدث هذه الصفحة بنفسها.',
+    payCheckoutReopenLink:'إعادة فتح صفحة الدفع',
+    markPaidBtn:'تم الدفع من قبل (تحقق يدوي)',
     payPendingTitle:'جاري التأكد من اشتراككم...',
     payPendingDesc1:'يتم العمل على تفعيل حسابكم من قِبل فريقنا حالياً.',
     payPendingDesc2:'هذه العملية يدوية ويقوم بها موظفونا مباشرة، وقد تستغرق بعض الوقت — سنقوم بتفعيل اشتراككم في أقرب فرصة.',
@@ -1977,10 +1989,17 @@ const T={
     redotDesc:'Send payment via REDOTPAY app to UID:',
     redotNoAcc:'If you do not have a RedotPay account:',
     redotNote:'After payment, message us on Telegram with payment proof to join.',
-    payGenNote:'You will be contacted immediately after payment<br>If you face any issue <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">contact us on Telegram</a>',
+    payGenNote:'Your account will be activated automatically once payment is confirmed<br>If you face any issue <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">contact us on Telegram</a>',
     payModalTitle2:'Complete Payment',
-    payInstructions:'Click the payment button below to securely pay with crypto via NOWPayments, then click "I have Paid" to let our team know so we can activate your account.',
-    markPaidBtn:'I have Paid',
+    payInstructions:'Click the payment button below, complete the crypto payment via NOWPayments, and your account will be activated automatically as soon as the payment is confirmed — no extra steps needed.',
+    payNowBtnText:'Pay Now',
+    payNowErrGeneric:'Could not start the payment, please try again',
+    payNowErr_already_active:'Your subscription is already active',
+    payNowErr_gateway_not_configured:'Payment gateway is not configured yet, please contact us',
+    payCheckoutTitle:'Waiting for payment confirmation...',
+    payCheckoutDesc:'We opened the payment page in a new tab. Once payment completes, your account will be activated automatically and this page will update on its own.',
+    payCheckoutReopenLink:'Reopen Payment Page',
+    markPaidBtn:'I already paid (manual review)',
     payPendingTitle:'Verifying your subscription...',
     payPendingDesc1:'Our team is currently working on activating your account.',
     payPendingDesc2:'This is a manual process handled directly by our staff and may take some time — we will activate your subscription as soon as possible.',
@@ -2428,8 +2447,12 @@ function render(){
   if(document.getElementById('payModalTitle')){
     document.getElementById('payModalTitle').textContent=t.payModalTitle2;
     document.getElementById('payInstructions').textContent=t.payInstructions;
+    document.getElementById('payNowBtnText').textContent=t.payNowBtnText;
     document.getElementById('markPaidBtn').textContent=t.markPaidBtn;
     document.getElementById('payGenNote').innerHTML=t.payGenNote;
+    document.getElementById('payCheckoutTitle').textContent=t.payCheckoutTitle;
+    document.getElementById('payCheckoutDesc').textContent=t.payCheckoutDesc;
+    document.getElementById('payCheckoutReopenLink').textContent=t.payCheckoutReopenLink;
     document.getElementById('payPendingTitle').textContent=t.payPendingTitle;
     document.getElementById('payPendingDesc1').textContent=t.payPendingDesc1;
     document.getElementById('payPendingDesc2').textContent=t.payPendingDesc2;
@@ -2467,11 +2490,23 @@ function render(){
 
 // ══ PAYMENT MODAL ══
 let paymentPollInterval=null;
+let checkoutInvoiceUrl=null;
+function startPaymentPolling(){
+  clearInterval(paymentPollInterval);
+  paymentPollInterval=setInterval(async ()=>{
+    await refreshCurrentUser();
+    if(currentUser && currentUser.subscriptionActive){
+      renderPayModalState();
+      updateAccountUI();
+    }
+  },10000);
+}
 function renderPayModalState(){
   const d=document.getElementById('payStateDefault');
+  const c=document.getElementById('payStateCheckout');
   const p=document.getElementById('payStatePending');
   const a=document.getElementById('payStateActive');
-  d.style.display='none'; p.style.display='none'; a.style.display='none';
+  d.style.display='none'; c.style.display='none'; p.style.display='none'; a.style.display='none';
   clearInterval(paymentPollInterval);
 
   if(currentUser && currentUser.subscriptionActive){
@@ -2479,15 +2514,13 @@ function renderPayModalState(){
     const fmt=(ts)=>ts?new Date(ts).toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'}):'—';
     document.getElementById('payActiveSinceVal').textContent=fmt(currentUser.subscriptionActivatedAt);
     document.getElementById('payActiveUntilVal').textContent=fmt(currentUser.subscriptionExpiresAt);
+  } else if(checkoutInvoiceUrl){
+    c.style.display='block';
+    document.getElementById('payCheckoutReopenLink').href=checkoutInvoiceUrl;
+    startPaymentPolling();
   } else if(currentUser && currentUser.paymentStatus==='pending_verification'){
     p.style.display='block';
-    paymentPollInterval=setInterval(async ()=>{
-      await refreshCurrentUser();
-      if(currentUser && currentUser.subscriptionActive){
-        renderPayModalState();
-        updateAccountUI();
-      }
-    },15000);
+    startPaymentPolling();
   } else {
     d.style.display='block';
   }
@@ -2495,12 +2528,39 @@ function renderPayModalState(){
 function openPayModal(){
   document.getElementById('payModal').classList.add('open');
   document.body.style.overflow='hidden';
+  checkoutInvoiceUrl=null;
   refreshCurrentUser().then(renderPayModalState);
 }
 function closePayModal(){
   document.getElementById('payModal').classList.remove('open');
   document.body.style.overflow='';
   clearInterval(paymentPollInterval);
+}
+async function handlePayNow(){
+  const token=getToken();
+  if(!token) return;
+  const t=T[lang];
+  const btn=document.getElementById('payNowBtn');
+  const errEl=document.getElementById('payNowError');
+  errEl.style.display='none';
+  btn.disabled=true;
+  try{
+    const res=await fetch('/api/create-payment',{method:'POST',headers:{Authorization:'Bearer '+token}});
+    const data=await res.json();
+    if(!res.ok||!data.invoiceUrl){
+      errEl.textContent=t['payNowErr_'+data.error]||t.payNowErrGeneric;
+      errEl.style.display='block';
+      return;
+    }
+    checkoutInvoiceUrl=data.invoiceUrl;
+    window.open(data.invoiceUrl,'_blank','noopener,noreferrer');
+    renderPayModalState();
+  }catch(err){
+    errEl.textContent=t.payNowErrGeneric;
+    errEl.style.display='block';
+  }finally{
+    btn.disabled=false;
+  }
 }
 async function handleMarkPaid(){
   const token=getToken();
@@ -2510,6 +2570,7 @@ async function handleMarkPaid(){
   try{
     await fetch('/api/mark-paid',{method:'POST',headers:{Authorization:'Bearer '+token}});
     await refreshCurrentUser();
+    checkoutInvoiceUrl=null;
     renderPayModalState();
     updateAccountUI();
   }catch(err){
