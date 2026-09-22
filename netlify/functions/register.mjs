@@ -86,7 +86,12 @@ export default async (req) => {
       const { blobs } = await users.list({ prefix: "user:" });
       const all = await Promise.all(blobs.map((b) => users.get(b.key, { type: "json" })));
       const referrer = all.find((u) => u && u.referralCode === refCode);
-      if (referrer && referrer.email !== email) referredBy = refCode;
+      if (referrer && referrer.email !== email) {
+        referredBy = refCode;
+        // track total sign-ups via this referral link, separately from paid referrals
+        referrer.referralSignups = (referrer.referralSignups || 0) + 1;
+        await users.setJSON(`user:${referrer.email}`, referrer);
+      }
     } catch {}
   }
 
@@ -109,6 +114,7 @@ export default async (req) => {
     referredBy,
     referralCredited: false,
     isContentCreator: false,
+    referralSignups: 0,
     referralCount: 0,
     referralEarnings: 0,
     withdrawals: [],

@@ -50,6 +50,7 @@ export default async (req) => {
         referralCode: u.referralCode || null,
         referredBy: u.referredBy || null,
         isContentCreator: !!u.isContentCreator,
+        referralSignups: u.referralSignups || 0,
         referralCount: u.referralCount || 0,
         referralEarnings: u.referralEarnings || 0,
         createdAt: u.createdAt,

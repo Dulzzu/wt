@@ -49,6 +49,7 @@ export default async (req) => {
   if (!user.referralCode) {
     user.referralCode = makeReferralCode();
     if (typeof user.referralCredited === "undefined") user.referralCredited = false;
+    if (typeof user.referralSignups === "undefined") user.referralSignups = 0;
     if (typeof user.referralCount === "undefined") user.referralCount = 0;
     if (typeof user.referralEarnings === "undefined") user.referralEarnings = 0;
     if (typeof user.isContentCreator === "undefined") user.isContentCreator = false;
@@ -75,6 +76,7 @@ export default async (req) => {
         referredBy: user.referredBy || null,
         isContentCreator: !!user.isContentCreator,
         referralRate: rate,
+        referralSignups: user.referralSignups || 0,
         referralCount: user.referralCount || 0,
         referralEarnings: user.referralEarnings || 0,
         availableBalance: available,
