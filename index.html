@@ -169,7 +169,8 @@ nav.scrolled{padding:9px 5%;box-shadow:0 4px 32px rgba(0,0,0,.6),0 1px 0 rgba(25
   text-shadow:0 0 80px rgba(255,255,255,.2);
 }
 .hero-sub{font-size:clamp(14px,2.3vw,18px);color:var(--gray);margin-bottom:34px;line-height:1.8;max-width:580px;margin-left:auto;margin-right:auto}
-.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 auto 46px;max-width:480px;width:100%}
+.hero-cta .btn-primary,.hero-cta .btn-secondary{flex:1;text-align:center}
 .btn-primary{
   background:var(--accent);
   color:#0A0B0D;border:none;padding:15px 36px;font-size:15px;font-weight:700;
@@ -746,6 +747,7 @@ html[dir="ltr"] .pay-modal-close{right:16px}
   outline:none;transition:border-color .2s;
 }
 .auth-field input:focus,.auth-field select:focus{border-color:var(--accent)}
+.auth-field input.ref-code-locked{background:rgba(62,123,250,.08);border-color:var(--border-glow);color:var(--accent);font-weight:700;cursor:not-allowed}
 .auth-field-row{display:flex;gap:10px}
 .auth-field-row .auth-field{flex:1}
 .auth-tabs{display:flex;gap:8px;margin-bottom:22px;background:rgba(8,8,8,.7);border-radius:11px;padding:4px}
@@ -787,8 +789,14 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:12px}
 .admin-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:0}
 
-/* ACCOUNT MODAL */
-.account-modal-wide{max-width:560px}
+/* ACCOUNT PAGE */
+.account-page{max-width:720px;margin:0 auto}
+.account-page-header{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.account-page-email{font-size:15px;font-weight:700;color:var(--white)}
+.account-logout-standalone{width:auto;padding:10px 22px;flex-shrink:0}
+.acc-section-title{font-size:14px;font-weight:800;color:var(--white);margin:18px 0 14px}
+.nav-links a.nav-active,.mobile-nav a.nav-active{color:var(--accent)}
 .account-tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .account-tab-btn{background:none;border:none;color:var(--gray);font-family:'Tajawal',sans-serif;font-weight:700;
   font-size:12.5px;padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
@@ -938,7 +946,7 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 
 <!-- NAV -->
 <nav>
-  <div class="logo" onclick="scrollTo2('home')">
+  <div class="logo" onclick="goToView('home')">
     <div class="logo-icon" style="overflow:hidden;padding:0"><img src="/assets/logo.svg" alt="Whale Target logo" style="width:100%;height:100%;object-fit:cover"></div>
     <div>
       <div class="brand-name">Whale Target</div>
@@ -946,16 +954,16 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
     </div>
   </div>
   <ul class="nav-links" id="navLinks">
-    <li><a onclick="scrollTo2('offers')" id="n1"></a></li>
+    <li><a onclick="goToView('offers')" id="n1"></a></li>
     <li><a onclick="scrollTo2('services')" id="n2"></a></li>
     <li><a onclick="scrollTo2('stats')" id="n3"></a></li>
-    <li><a onclick="scrollTo2('policy-sec')" id="n4"></a></li>
+    <li><a onclick="goToView('policy')" id="n4"></a></li>
   </ul>
   <div class="nav-actions">
     <button class="btn-lang" onclick="toggleLang()" id="langBtn"></button>
     <div id="navAccountArea"></div>
     <button class="btn-whale btn-contact-us" onclick="openContactModal()" id="contactUsBtn"><i class="fa-solid fa-envelope"></i></button>
-    <button class="btn-whale" onclick="scrollTo2('offers')" id="whaleBtn"></button>
+    <button class="btn-whale" onclick="goToView('offers')" id="whaleBtn"></button>
     <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -966,13 +974,14 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
     <span class="mobile-nav-title">Whale Target</span>
     <button class="mobile-nav-close" onclick="closeMobileMenu()"><i class="fa-solid fa-xmark"></i></button>
   </div>
-  <a onclick="scrollTo2('offers');closeMobileMenu()" id="mn1"></a>
+  <a onclick="goToView('offers');closeMobileMenu()" id="mn1"></a>
   <a onclick="scrollTo2('services');closeMobileMenu()" id="mn2"></a>
   <a onclick="scrollTo2('stats');closeMobileMenu()" id="mn3"></a>
-  <a onclick="scrollTo2('policy-sec');closeMobileMenu()" id="mn4"></a>
+  <a onclick="goToView('policy');closeMobileMenu()" id="mn4"></a>
   <div id="mobileAccountArea" style="padding:14px 0"></div>
 </div>
 
+<div id="homeView">
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
@@ -982,7 +991,7 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
     <h1 class="hero-title"><span class="w1">WHALE</span><span class="w2">TARGET</span></h1>
     <p class="hero-sub" id="heroSub"></p>
     <div class="hero-cta">
-      <a onclick="scrollTo2('offers')" class="btn-primary" id="hCta1" style="cursor:pointer"></a>
+      <a onclick="goToView('offers')" class="btn-primary" id="hCta1" style="cursor:pointer"></a>
       <a onclick="scrollTo2('services')" class="btn-secondary" id="hCta2" style="cursor:pointer"></a>
     </div>
   </div>
@@ -1025,23 +1034,6 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
     <a href="#" target="_blank" rel="noreferrer noopener" class="btn-offer btn-offer-fill presale-cta" id="presaleCtaBtn" style="display:none"></a>
   </div>
 </div>
-
-<!-- OFFERS -->
-<section class="section" id="offers">
-  <div class="sec-head">
-    <div class="eyebrow" id="offEye"></div>
-    <h2 class="sec-title" id="offTitle"></h2>
-    <p class="sec-desc" id="offDesc"></p>
-  </div>
-  <div class="subs-closed-notice" id="subsClosedNotice" style="display:none">
-    <i class="fa-solid fa-circle-info subs-closed-icon"></i>
-    <div class="subs-closed-title" id="subsClosedTitle"></div>
-    <div class="subs-closed-sub" id="subsClosedSub"></div>
-  </div>
-  <div class="offers-grid" id="offersGrid"></div>
-</section>
-
-<div class="gline"></div>
 
 <!-- SERVICES -->
 <section class="section" id="services" style="background:rgba(16,16,16,.3)">
@@ -1091,6 +1083,161 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 
 <div class="gline"></div>
 
+
+<!-- REFERRAL SECTION -->
+<div class="referral-section">
+  <div class="ref-badge"><i class="fa-solid fa-link"></i> <span id="refBadge">برنامج الإحالة</span></div>
+  <h2 class="ref-title" id="refTitle">اربح عمولة مقابل كل إحالة</h2>
+  <p class="ref-desc" id="refDesc">شارك رابطك الخاص واربح 15% من قيمة كل اشتراك يتم عبر إحالتك — مدى الحياة.</p>
+
+  <div class="ref-rate-cards">
+    <div class="ref-rate-card">
+      <div class="ref-rate-num">15%</div>
+      <div class="ref-rate-lbl" id="refRateEveryoneLbl">لكل مستخدم</div>
+    </div>
+    <div class="ref-rate-card ref-rate-card-highlight">
+      <div class="ref-rate-num">20%</div>
+      <div class="ref-rate-lbl" id="refRateCreatorLbl">لصناع المحتوى والمدونين</div>
+    </div>
+  </div>
+
+  <p class="ref-creator-note" id="refCreatorNote">
+    هل أنت صانع محتوى أو مدوّن أو مؤثر؟ راسلنا لتفعيل نسبة 20% الخاصة بك
+  </p>
+
+  <div class="ref-cta-row">
+    <a href="https://t.me/whaletargetbot" target="_blank" class="btn-ref btn-ref-outline">
+      <i class="fa-brands fa-telegram"></i> <span id="refCreatorCTA">تواصل معنا كصانع محتوى</span>
+    </a>
+    <button class="btn-ref" onclick="openReferralCta()">
+      <i class="fa-solid fa-handshake"></i> <span id="refCTA">احصل على رابط الإحالة</span>
+    </button>
+  </div>
+</div>
+
+
+<!-- DONATION SECTION -->
+<div class="donation-section">
+  <div class="donation-title" id="donTitle">ادعم مجتمع الحيتان</div>
+  <p class="donation-desc" id="donDesc">إذا استفدت من محتوانا، يمكنك دعمنا بأي مبلغ تراه مناسباً.</p>
+  <a href="https://nowpayments.io/donation/WHALE" target="_blank" class="btn-donate">
+    <i class="fa-solid fa-heart"></i> <span id="donCTA">تبرع الآن</span>
+  </a>
+</div>
+
+</div>
+
+<div id="offersView" style="display:none">
+<!-- OFFERS -->
+<section class="section" id="offers">
+  <div class="sec-head">
+    <div class="eyebrow" id="offEye"></div>
+    <h2 class="sec-title" id="offTitle"></h2>
+    <p class="sec-desc" id="offDesc"></p>
+  </div>
+  <div class="subs-closed-notice" id="subsClosedNotice" style="display:none">
+    <i class="fa-solid fa-circle-info subs-closed-icon"></i>
+    <div class="subs-closed-title" id="subsClosedTitle"></div>
+    <div class="subs-closed-sub" id="subsClosedSub"></div>
+  </div>
+  <div class="offers-grid" id="offersGrid"></div>
+</section>
+
+<div class="gline"></div>
+
+</div>
+
+<div id="policyView" style="display:none">
+<!-- POLICY SECTION -->
+<div class="policy-section" id="policy-sec">
+  <div class="sec-head">
+    <div class="eyebrow" id="polEye">سياسة الاستخدام</div>
+    <h2 class="sec-title" id="polTitle">إرشادات و<span>سياسة الخصوصية</span></h2>
+  </div>
+  <div class="policy-grid" id="policyGrid"></div>
+</div>
+
+</div>
+
+<div id="accountView" style="display:none">
+  <section class="section account-page">
+    <div class="sec-head">
+      <div class="eyebrow" id="accPageEye"></div>
+      <h2 class="sec-title" id="accPageTitle"></h2>
+    </div>
+
+    <div class="account-page-header">
+      <div class="account-page-email" id="accPageEmail"></div>
+      <button class="btn-offer-out account-logout-standalone" onclick="logoutUser()" id="accPageLogoutBtn"></button>
+    </div>
+
+    <div class="account-tabs" id="accPageTabs">
+      <button class="account-tab-btn active" id="accTabOverviewBtn" onclick="switchAccountTab('overview')"></button>
+      <button class="account-tab-btn" id="accTabSettingsBtn" onclick="switchAccountTab('settings')"></button>
+      <button class="account-tab-btn" id="accTabReferralBtn" onclick="switchAccountTab('referral')"></button>
+    </div>
+
+    <!-- OVERVIEW: subscription status + (if not subscribed) offers table -->
+    <div id="accOverviewPanel">
+      <div class="acc-sub-box" id="accSubBox"></div>
+      <div id="accOverviewOffersWrap" style="display:none">
+        <div class="offers-grid" id="accOverviewOffersGrid"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS: personal info + subscription info + password change -->
+    <div id="accSettingsPanel" style="display:none">
+      <div class="acc-info-grid" id="accInfoGrid"></div>
+      <div class="admin-settings-divider"></div>
+      <h4 id="accChangePwTitle" class="acc-section-title"></h4>
+      <form id="changePwForm" onsubmit="submitChangePassword(event)">
+        <label class="acc-form-label" id="pwCurrentLbl"></label>
+        <input type="password" id="pwCurrent" class="contact-input" required autocomplete="current-password">
+        <label class="acc-form-label" id="pwNewLbl"></label>
+        <input type="password" id="pwNew" class="contact-input" required autocomplete="new-password" minlength="6">
+        <label class="acc-form-label" id="pwConfirmLbl"></label>
+        <input type="password" id="pwConfirm" class="contact-input" required autocomplete="new-password" minlength="6">
+        <button type="submit" class="btn-offer btn-offer-fill" id="pwSubmitBtn" style="margin-top:14px"></button>
+        <div id="pwMsg" class="contact-form-msg"></div>
+      </form>
+    </div>
+
+    <!-- REFERRAL: link + stats + progress + withdraw, all in one table/area -->
+    <div id="accReferralPanel" style="display:none">
+      <p class="acc-panel-desc" id="accRefIntro"></p>
+      <div class="acc-ref-link-row">
+        <input type="text" id="accRefLinkInput" readonly>
+        <button class="btn-offer btn-offer-fill" id="accCopyRefBtn" onclick="copyReferralLink()"><i class="fa-solid fa-copy"></i></button>
+      </div>
+      <div class="acc-ref-stats" id="accRefStats"></div>
+      <div class="acc-ref-progress" id="accRefProgressWrap" style="display:none">
+        <div class="acc-ref-progress-label" id="accRefProgressLbl"></div>
+        <div class="acc-ref-progress-track"><div class="acc-ref-progress-fill" id="accRefProgressFill"></div></div>
+      </div>
+
+      <div class="admin-settings-divider"></div>
+
+      <h4 id="accWithdrawTitle" class="acc-section-title"></h4>
+      <div class="acc-balance-box" id="accBalanceBox"></div>
+      <form id="withdrawForm" onsubmit="submitWithdraw(event)">
+        <label class="acc-form-label" id="wdAddressLbl"></label>
+        <input type="text" id="wdAddress" class="contact-input" required maxlength="200">
+        <label class="acc-form-label" id="wdNetworkLbl"></label>
+        <select id="wdNetwork" class="contact-input" required>
+          <option value="TRC20">TRC20</option>
+          <option value="BEP20">BEP20</option>
+        </select>
+        <label class="acc-form-label" id="wdAmountLbl"></label>
+        <input type="number" id="wdAmount" class="contact-input" required min="100" step="1">
+        <p class="acc-withdraw-note" id="wdNote"></p>
+        <button type="submit" class="btn-offer btn-offer-fill" id="wdSubmitBtn"></button>
+        <div id="wdMsg" class="contact-form-msg"></div>
+      </form>
+      <div class="acc-withdraw-history" id="accWithdrawHistory"></div>
+    </div>
+
+  </section>
+</div>
 
 <!-- PAYMENT MODAL -->
 <!-- AUTH MODAL (login / register) -->
@@ -1151,6 +1298,11 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
           <label id="lblRegPhone"></label>
           <input type="tel" id="regPhone" required placeholder="+9665xxxxxxxx">
         </div>
+        <div class="auth-field">
+          <label id="lblRegRefCode"></label>
+          <input type="text" id="regRefCode" maxlength="20" style="text-transform:uppercase">
+          <p class="acc-withdraw-note" id="regRefCodeHint" style="margin-top:4px"></p>
+        </div>
         <div class="auth-field" id="captchaLabelWrap">
           <label id="lblCaptcha"></label>
         </div>
@@ -1204,8 +1356,6 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
       <button class="btn-offer btn-offer-fill" id="payNowBtn" onclick="handlePayNow()"><i class="fa-solid fa-wallet"></i> <span id="payNowBtnText">الدفع الآن</span></button>
       <div id="payNowError" class="contact-form-msg error" style="display:none"></div>
 
-      <button class="btn-offer btn-offer-out" id="markPaidBtn" onclick="handleMarkPaid()" style="margin-top:10px">تم الدفع من قبل (تحقق يدوي)</button>
-
       <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:16px;line-height:1.7" id="payGenNote">
         سيتم تفعيل حسابكم تلقائياً بعد تأكيد الدفع<br>
         في حال واجهت مشكلة <a href="https://t.me/whaletargetbot" target="_blank" style="color:var(--accent)">راسلنا على تيليغرام</a>
@@ -1246,60 +1396,6 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 </div>
 
 <!-- ACCOUNT MODAL -->
-<div class="pay-modal-backdrop" id="accountModal">
-  <div class="pay-modal account-modal-wide">
-    <button class="pay-modal-close" onclick="closeAccountModal()"><i class="fa-solid fa-xmark"></i></button>
-    <h3 id="accModalTitle" style="margin-bottom:18px">حسابي</h3>
-
-    <div class="account-tabs">
-      <button class="account-tab-btn active" id="accTabOverviewBtn" onclick="switchAccountTab('overview')"></button>
-      <button class="account-tab-btn" id="accTabReferralBtn" onclick="switchAccountTab('referral')"></button>
-      <button class="account-tab-btn" id="accTabWithdrawBtn" onclick="switchAccountTab('withdraw')"></button>
-    </div>
-
-    <!-- OVERVIEW -->
-    <div id="accOverviewPanel">
-      <div class="acc-sub-box" id="accSubBox"></div>
-      <div class="acc-info-grid" id="accInfoGrid"></div>
-    </div>
-
-    <!-- REFERRAL -->
-    <div id="accReferralPanel" style="display:none">
-      <p class="acc-panel-desc" id="accRefIntro">شارك رابطك الخاص واربح عمولة عن كل اشتراك يتم عبره.</p>
-      <div class="acc-ref-link-row">
-        <input type="text" id="accRefLinkInput" readonly>
-        <button class="btn-offer btn-offer-fill" id="accCopyRefBtn" onclick="copyReferralLink()"><i class="fa-solid fa-copy"></i></button>
-      </div>
-      <div class="acc-ref-stats" id="accRefStats"></div>
-      <div class="acc-ref-progress" id="accRefProgressWrap" style="display:none">
-        <div class="acc-ref-progress-label" id="accRefProgressLbl"></div>
-        <div class="acc-ref-progress-track"><div class="acc-ref-progress-fill" id="accRefProgressFill"></div></div>
-      </div>
-    </div>
-
-    <!-- WITHDRAW -->
-    <div id="accWithdrawPanel" style="display:none">
-      <div class="acc-balance-box" id="accBalanceBox"></div>
-      <form id="withdrawForm" onsubmit="submitWithdraw(event)">
-        <label class="acc-form-label" id="wdAddressLbl">عنوان USDT الخاص بك</label>
-        <input type="text" id="wdAddress" class="contact-input" required maxlength="200">
-        <label class="acc-form-label" id="wdNetworkLbl">الشبكة</label>
-        <select id="wdNetwork" class="contact-input" required>
-          <option value="TRC20">TRC20</option>
-          <option value="BEP20">BEP20</option>
-        </select>
-        <label class="acc-form-label" id="wdAmountLbl">المبلغ ($)</label>
-        <input type="number" id="wdAmount" class="contact-input" required min="100" step="1">
-        <p class="acc-withdraw-note" id="wdNote">الحد الأدنى للسحب 100$ — رسوم العملية 5% من مبلغ السحب</p>
-        <button type="submit" class="btn-offer btn-offer-fill" id="wdSubmitBtn">طلب سحب</button>
-        <div id="wdMsg" class="contact-form-msg"></div>
-      </form>
-      <div class="acc-withdraw-history" id="accWithdrawHistory"></div>
-    </div>
-
-  </div>
-</div>
-
 <!-- ADMIN DASHBOARD OVERLAY (open via yoursite.com/#admin) -->
 <div class="admin-overlay" id="adminOverlay">
 
@@ -1354,6 +1450,7 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
               <th id="thPhone"></th>
               <th id="thDate"></th>
               <th id="thStatus"></th>
+              <th id="thReferralSignups"></th>
               <th id="thReferrals"></th>
               <th id="thCreator"></th>
               <th></th>
@@ -1504,56 +1601,6 @@ html[dir="rtl"] .account-pill{padding:6px 14px 6px 8px}
 </div>
 
 
-<!-- REFERRAL SECTION -->
-<div class="referral-section">
-  <div class="ref-badge"><i class="fa-solid fa-link"></i> <span id="refBadge">برنامج الإحالة</span></div>
-  <h2 class="ref-title" id="refTitle">اربح عمولة مقابل كل إحالة</h2>
-  <p class="ref-desc" id="refDesc">شارك رابطك الخاص واربح 15% من قيمة كل اشتراك يتم عبر إحالتك — مدى الحياة.</p>
-
-  <div class="ref-rate-cards">
-    <div class="ref-rate-card">
-      <div class="ref-rate-num">15%</div>
-      <div class="ref-rate-lbl" id="refRateEveryoneLbl">لكل مستخدم</div>
-    </div>
-    <div class="ref-rate-card ref-rate-card-highlight">
-      <div class="ref-rate-num">20%</div>
-      <div class="ref-rate-lbl" id="refRateCreatorLbl">لصناع المحتوى والمدونين</div>
-    </div>
-  </div>
-
-  <p class="ref-creator-note" id="refCreatorNote">
-    هل أنت صانع محتوى أو مدوّن أو مؤثر؟ راسلنا لتفعيل نسبة 20% الخاصة بك
-  </p>
-
-  <div class="ref-cta-row">
-    <a href="https://t.me/whaletargetbot" target="_blank" class="btn-ref btn-ref-outline">
-      <i class="fa-brands fa-telegram"></i> <span id="refCreatorCTA">تواصل معنا كصانع محتوى</span>
-    </a>
-    <button class="btn-ref" onclick="openReferralCta()">
-      <i class="fa-solid fa-handshake"></i> <span id="refCTA">احصل على رابط الإحالة</span>
-    </button>
-  </div>
-</div>
-
-
-<!-- DONATION SECTION -->
-<div class="donation-section">
-  <div class="donation-title" id="donTitle">ادعم مجتمع الحيتان</div>
-  <p class="donation-desc" id="donDesc">إذا استفدت من محتوانا، يمكنك دعمنا بأي مبلغ تراه مناسباً.</p>
-  <a href="https://nowpayments.io/donation/WHALE" target="_blank" class="btn-donate">
-    <i class="fa-solid fa-heart"></i> <span id="donCTA">تبرع الآن</span>
-  </a>
-</div>
-
-<!-- POLICY SECTION -->
-<div class="policy-section" id="policy-sec">
-  <div class="sec-head">
-    <div class="eyebrow" id="polEye">سياسة الاستخدام</div>
-    <h2 class="sec-title" id="polTitle">إرشادات و<span>سياسة الخصوصية</span></h2>
-  </div>
-  <div class="policy-grid" id="policyGrid"></div>
-</div>
-
 <!-- FOOTER -->
 <footer>
   <div class="footer-social-only">
@@ -1672,12 +1719,21 @@ const T={
     polEye:'سياسة الاستخدام',
     polTitle:'إرشادات و<span>سياسة الخصوصية</span>',
     policy:[
-      {t:'عمل مستقل',d:'نبيع أعمالنا كعمل حر ومستقل — استثمارنا هو جهد عقلي.',danger:false},
-      {t:'محتوى تعليمي',d:'كل المحتوى تعليمي وليس نصيحة مالية — اعمل تحليلك الخاص.',danger:false},
-      {t:'دقة التحليل',d:'الدقة مبنية على تحليل عقلي للأسواق في التوصيات باستخدام أقوى المؤشرات.',danger:false},
-      {t:'لا وساطة',d:'لا نقدم ولا ندعم الوساطة أو إدارة الأموال الشخصية الخاصة بالعملاء.',danger:false},
-      {t:'خطر التداول',d:'التداول خطير — يرجى التأكد من استراتيجيتك في الوقت المناسب.',danger:true},
-      {t:'احذر من الانتحال',d:'لن نقوم بمراسلتك أو عرض أي عروض عليك برسالة أو إيميل — إذا تلاحظ ذلك فقد راسلك نصاب.',danger:true},
+      {t:'عمل مستقل',d:'نبيع أعمالنا كعمل حر ومستقل — استثمارنا هو جهد عقلي، ولسنا منصة تداول ولا شركة استثمار مرخّصة.',danger:false},
+      {t:'محتوى تعليمي',d:'كل المحتوى المقدَّم (توصيات، بوتات، مؤشرات، كورسات) هو محتوى تعليمي وتوجيهي وليس نصيحة مالية أو استثمارية — اعمل تحليلك الخاص واتخذ قراراتك بمسؤوليتك.',danger:false},
+      {t:'لا ضمان للأرباح',d:'لا نضمن تحقيق أي أرباح أو نتائج معينة من استخدام خدماتنا. الأداء السابق للتوصيات أو المؤشرات لا يضمن نتائج مستقبلية مماثلة.',danger:false},
+      {t:'دقة التحليل',d:'الدقة مبنية على تحليل عقلي للأسواق في التوصيات باستخدام أقوى المؤشرات، إلا أن الأسواق المالية تبقى غير مؤكدة النتائج.',danger:false},
+      {t:'لا وساطة ولا إدارة أموال',d:'لا نقدم ولا ندعم الوساطة المالية أو إدارة الأموال الشخصية الخاصة بالعملاء، ولا نطلب منك أبداً إرسال أموالك لنا لتداولها نيابة عنك.',danger:false},
+      {t:'شروط الاشتراك والاسترداد',d:'الاشتراك في باقاتنا سنوي (12 شهراً) من تاريخ التفعيل. تُدرس طلبات الاسترداد بشكل فردي وفق ظروف كل حالة عبر التواصل معنا مباشرة.',danger:false},
+      {t:'الدفع بالعملات الرقمية',d:'الدفع يتم حصرياً بالعملات الرقمية عبر بوابة دفع موثوقة. أنت مسؤول عن التأكد من صحة المبلغ والشبكة المستخدمة قبل إتمام أي تحويل — العمليات على البلوكشين لا يمكن التراجع عنها.',danger:false},
+      {t:'برنامج الإحالة',d:'عمولات الإحالة (15% أو 20% لصناع المحتوى) تُحتسب فقط عند اكتمال اشتراك مدفوع وتفعيله فعلياً، ونحتفظ بحق تعديل نسب أو شروط برنامج الإحالة في أي وقت دون إشعار مسبق.',danger:false},
+      {t:'سحب الأرباح',d:'الحد الأدنى لطلب سحب أرباح الإحالة هو 100$، وتُخصم رسوم قدرها 5% من كل عملية سحب. مدة معالجة طلبات السحب قد تستغرق عدة أيام عمل.',danger:false},
+      {t:'مسؤولية الحساب',d:'أنت وحدك المسؤول عن الحفاظ على سرية بيانات دخولك إلى حسابك. أي نشاط يتم عبر حسابك يُعتبر صادراً منك ما لم تُبلغنا فوراً بأي اختراق أو استخدام غير مصرح به.',danger:false},
+      {t:'الاستخدام المقبول',d:'يُمنع إساءة استخدام خدماتنا بما يشمل إعادة بيع الوصول لحسابك، انتحال شخصية موظفينا، أو استخدام برنامج الإحالة بطرق احتيالية (كإحالات وهمية) — ونحتفظ بحق إنهاء أي حساب يخالف ذلك دون استرداد.',danger:false},
+      {t:'استمرارية الخدمة',d:'نعمل على توفير خدماتنا بشكل مستمر، لكن لا نضمن عدم انقطاعها لأسباب تقنية أو صيانة أو ظروف خارجة عن إرادتنا.',danger:false},
+      {t:'تعديل الشروط',d:'نحتفظ بحق تعديل هذه الشروط والأحكام في أي وقت. استمرارك في استخدام خدماتنا بعد أي تعديل يُعتبر موافقة ضمنية على الشروط المحدّثة.',danger:false},
+      {t:'خطر التداول',d:'التداول في الأسواق المالية ينطوي على مخاطر عالية وقد يؤدي لخسارة كامل رأس المال — يرجى التأكد من استراتيجيتك وتحمّلك للمخاطر قبل التداول.',danger:true},
+      {t:'احذر من الانتحال',d:'لن نقوم أبداً بمراسلتك أو عرض أي عروض عليك برسالة خاصة أو إيميل تطلب أموالاً أو بيانات دخول — إذا لاحظت ذلك فاعلم أن من راسلك محتال ولسنا نحن.',danger:true},
     ],
     payModalTitle:'اختر طريقة الدفع',
     payUSDTBtn:'دفع عبر USDT TRC20',
@@ -1711,10 +1767,23 @@ const T={
     payActiveDesc:'أنت الآن عضو في جزيرة الحيتان — استمتع بكل الخدمات.',
     payActiveSinceLbl:'مفعّل منذ',
     payActiveUntilLbl:'صالح حتى',
-    accModalTitle:'حسابي',
+    accPageEye:'حسابي',
+    accPageTitle:'لوحة <span>التحكم</span>',
     accTabOverview:'نظرة عامة',
+    accTabSettings:'الإعدادات',
     accTabReferral:'الإحالة',
-    accTabWithdraw:'السحب',
+    accChangePwTitle:'تغيير كلمة المرور',
+    pwCurrentLbl:'كلمة المرور الحالية',
+    pwNewLbl:'كلمة المرور الجديدة',
+    pwConfirmLbl:'تأكيد كلمة المرور الجديدة',
+    pwSubmitBtn:'حفظ كلمة المرور',
+    pwSuccess:'تم تغيير كلمة المرور بنجاح',
+    pwErrGeneric:'حدث خطأ، حاول مرة أخرى',
+    pwErrMismatch:'كلمتا المرور الجديدتان غير متطابقتين',
+    pwErr_fields_required:'يرجى تعبئة جميع الحقول',
+    pwErr_password_short:'كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل',
+    pwErr_wrong_password:'كلمة المرور الحالية غير صحيحة',
+    accWithdrawTitle:'سحب الأرباح',
     accSubActiveTitle:'اشتراكك مُفعَّل',
     accSubActiveSince:'مفعّل منذ',
     accSubActiveUntil:'صالح حتى',
@@ -1727,7 +1796,8 @@ const T={
     accInfoDob:'تاريخ الميلاد',
     accRefIntro:'شارك رابطك الخاص واربح عمولة عن كل اشتراك يتم عبره.',
     accRefRate:'نسبتك',
-    accRefCount:'عدد الإحالات',
+    accRefSignups:'حسابات مسجّلة',
+    accRefCount:'اشتراكات مدفوعة',
     accRefEarnings:'إجمالي الأرباح',
     accRefAvailable:'الرصيد المتاح',
     accRefProgressLbl:'{n} من 200 إحالة للترقية التلقائية إلى 20%',
@@ -1782,6 +1852,10 @@ const T={
     authCountry:'البلد',
     authCity:'المدينة',
     authPhone:'رقم الهاتف',
+    authRefCode:'رقم/كود الإحالة',
+    authRefCodePlaceholder:'اختياري',
+    authRefCodeOptionalHint:'إن كان لديك كود إحالة من صديق، أدخله هنا (اختياري)',
+    authRefCodeLockedHint:'تم تعبئة كود الإحالة تلقائياً من الرابط الذي استخدمته',
     authCaptchaLabel:'أكمل العملية الحسابية للتحقق:',
     authLoginSubmit:'دخول',
     authRegisterSubmit:'إنشاء الحساب',
@@ -1822,7 +1896,8 @@ const T={
     adminColDate:'تاريخ التسجيل',
     adminColStatus:'حالة الاشتراك',
     adminActivate:'تفعيل الاشتراك',
-    adminColReferrals:'الإحالات / الأرباح',
+    adminColReferralSignups:'حسابات مسجّلة بالإحالة',
+    adminColReferrals:'اشتراكات مدفوعة / الأرباح',
     adminColCreator:'صانع محتوى',
     adminCreatorOn:'إلغاء صفة صانع المحتوى',
     adminCreatorOff:'تفعيل صفة صانع المحتوى',
@@ -1969,12 +2044,21 @@ const T={
     polEye:'Usage Policy',
     polTitle:'Guidelines & <span>Privacy Policy</span>',
     policy:[
-      {t:'Independent Work',d:'We sell our work as a free and independent service — our investment is intellectual effort.',danger:false},
-      {t:'Educational Content',d:'All content is educational and not financial advice — do your own analysis.',danger:false},
-      {t:'Analysis Accuracy',d:'Accuracy is built on rational market analysis using the strongest indicators.',danger:false},
-      {t:'No Brokerage',d:'We do not offer or support brokerage or personal money management for clients.',danger:false},
-      {t:'Trading is Risky',d:'Trading is dangerous — please ensure your strategy is sound before trading.',danger:true},
-      {t:'Beware of Scams',d:'We will never message you or offer deals via DM or email — if you notice this, you have been contacted by a scammer.',danger:true},
+      {t:'Independent Work',d:'We sell our work as a free and independent service — our investment is intellectual effort, and we are neither a trading platform nor a licensed investment firm.',danger:false},
+      {t:'Educational Content',d:'All content we provide (signals, bots, indicators, courses) is educational and guidance-only, not financial or investment advice — do your own analysis and make decisions at your own responsibility.',danger:false},
+      {t:'No Guaranteed Profits',d:'We do not guarantee any profits or specific results from using our services. Past performance of signals or indicators does not guarantee similar future results.',danger:false},
+      {t:'Analysis Accuracy',d:'Accuracy is built on rational market analysis using the strongest indicators, though financial markets remain inherently uncertain.',danger:false},
+      {t:'No Brokerage or Fund Management',d:'We do not offer or support brokerage or personal money management for clients, and we will never ask you to send us funds to trade on your behalf.',danger:false},
+      {t:'Subscription & Refunds',d:'Subscriptions to our packages run for 12 months from the activation date. Refund requests are reviewed on a case-by-case basis by contacting us directly.',danger:false},
+      {t:'Cryptocurrency Payments',d:'Payment is accepted exclusively in cryptocurrency via a trusted payment gateway. You are responsible for confirming the correct amount and network before completing any transfer — blockchain transactions cannot be reversed.',danger:false},
+      {t:'Referral Program',d:'Referral commissions (15%, or 20% for content creators) are credited only once a referred subscription is completed and activated. We reserve the right to modify referral rates or terms at any time without prior notice.',danger:false},
+      {t:'Withdrawing Earnings',d:'The minimum referral withdrawal request is $100, and a 5% fee applies to every withdrawal. Processing withdrawal requests may take several business days.',danger:false},
+      {t:'Account Responsibility',d:'You are solely responsible for keeping your account credentials confidential. Any activity through your account is considered your own unless you notify us immediately of unauthorized access.',danger:false},
+      {t:'Acceptable Use',d:'Misuse of our services is prohibited, including reselling access to your account, impersonating our staff, or gaming the referral program with fake sign-ups — we reserve the right to terminate any account that violates this, without refund.',danger:false},
+      {t:'Service Availability',d:'We work to keep our services running continuously, but we do not guarantee uninterrupted availability due to technical issues, maintenance, or circumstances beyond our control.',danger:false},
+      {t:'Changes to These Terms',d:'We reserve the right to modify these terms and conditions at any time. Continuing to use our services after any change constitutes implicit acceptance of the updated terms.',danger:false},
+      {t:'Trading is Risky',d:'Trading in financial markets carries a high level of risk and may result in the loss of your entire capital — please ensure your strategy and risk tolerance are sound before trading.',danger:true},
+      {t:'Beware of Scams',d:'We will never message you or offer deals via DM or email requesting money or login credentials — if you notice this, you have been contacted by a scammer, not us.',danger:true},
     ],
     payModalTitle:'Choose Payment Method',
     payUSDTBtn:'Pay via USDT TRC20',
@@ -2008,10 +2092,23 @@ const T={
     payActiveDesc:'You are now a Whale Island member — enjoy all the services.',
     payActiveSinceLbl:'Active since',
     payActiveUntilLbl:'Valid until',
-    accModalTitle:'My Account',
+    accPageEye:'My Account',
+    accPageTitle:'Your <span>Dashboard</span>',
     accTabOverview:'Overview',
+    accTabSettings:'Settings',
     accTabReferral:'Referral',
-    accTabWithdraw:'Withdraw',
+    accChangePwTitle:'Change Password',
+    pwCurrentLbl:'Current Password',
+    pwNewLbl:'New Password',
+    pwConfirmLbl:'Confirm New Password',
+    pwSubmitBtn:'Save Password',
+    pwSuccess:'Password changed successfully',
+    pwErrGeneric:'Something went wrong, please try again',
+    pwErrMismatch:'The new passwords do not match',
+    pwErr_fields_required:'Please fill in all fields',
+    pwErr_password_short:'The new password must be at least 6 characters',
+    pwErr_wrong_password:'Current password is incorrect',
+    accWithdrawTitle:'Withdraw Earnings',
     accSubActiveTitle:'Your Subscription is Active',
     accSubActiveSince:'Active since',
     accSubActiveUntil:'Valid until',
@@ -2024,7 +2121,8 @@ const T={
     accInfoDob:'Date of Birth',
     accRefIntro:'Share your unique link and earn a commission on every subscription made through it.',
     accRefRate:'Your Rate',
-    accRefCount:'Referral Count',
+    accRefSignups:'Accounts Registered',
+    accRefCount:'Paid Subscriptions',
     accRefEarnings:'Total Earnings',
     accRefAvailable:'Available Balance',
     accRefProgressLbl:'{n} of 200 referrals to auto-upgrade to 20%',
@@ -2079,6 +2177,10 @@ const T={
     authCountry:'Country',
     authCity:'City',
     authPhone:'Phone Number',
+    authRefCode:'Referral Code',
+    authRefCodePlaceholder:'Optional',
+    authRefCodeOptionalHint:'If a friend gave you a referral code, enter it here (optional)',
+    authRefCodeLockedHint:'This referral code was filled in automatically from the link you used',
     authCaptchaLabel:'Solve to verify:',
     authLoginSubmit:'Login',
     authRegisterSubmit:'Create Account',
@@ -2119,7 +2221,8 @@ const T={
     adminColDate:'Registered On',
     adminColStatus:'Subscription Status',
     adminActivate:'Activate Subscription',
-    adminColReferrals:'Referrals / Earnings',
+    adminColReferralSignups:'Signed-Up via Referral',
+    adminColReferrals:'Paid Subscriptions / Earnings',
     adminColCreator:'Content Creator',
     adminCreatorOn:'Remove Creator Status',
     adminCreatorOff:'Mark as Content Creator',
@@ -2191,12 +2294,54 @@ async function loadSiteSettings(){
 function pad(n){return String(n).padStart(2,'0')}
 
 function scrollTo2(id){
-  const el=document.getElementById(id);
-  if(!el) return;
-  const offset=document.querySelector('nav').offsetHeight+8;
-  const top=el.getBoundingClientRect().top+window.scrollY-offset;
-  window.scrollTo({top,behavior:'smooth'});
+  if(id==='home'){ goToView('home'); return; }
+  const doScroll=()=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    const offset=document.querySelector('nav').offsetHeight+8;
+    const top=el.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top,behavior:'smooth'});
+  };
+  if(currentView!=='home'){
+    goToView('home');
+    setTimeout(doScroll,80);
+  } else {
+    doScroll();
+  }
 }
+
+// ══ VIEW ROUTER (home / offers / policy / account) ══
+let currentView='home';
+function goToView(name){
+  if(window.location.hash.replace('#','')===name){ renderView(name); }
+  else { window.location.hash=name==='home'?'':name; }
+}
+function renderView(name){
+  if(name==='account' && !currentUser){
+    window.location.hash='';
+    pendingAction='account';
+    openAuthModal();
+    return;
+  }
+  currentView=name;
+  document.getElementById('homeView').style.display=name==='home'?'block':'none';
+  document.getElementById('offersView').style.display=name==='offers'?'block':'none';
+  document.getElementById('policyView').style.display=name==='policy'?'block':'none';
+  document.getElementById('accountView').style.display=name==='account'?'block':'none';
+  window.scrollTo({top:0,behavior:'instant'});
+  document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(a=>a.classList.remove('nav-active'));
+  if(name==='offers'){ document.getElementById('n1').classList.add('nav-active'); document.getElementById('mn1').classList.add('nav-active'); }
+  if(name==='policy'){ document.getElementById('n4').classList.add('nav-active'); document.getElementById('mn4').classList.add('nav-active'); }
+  if(name==='account'){ renderAccountPage(); }
+  if(name==='offers'){ renderOffersGrid('offersGrid'); }
+}
+function handleRoute(){
+  const hash=window.location.hash.replace('#','');
+  if(hash==='admin') return; // handled separately by checkAdminRoute
+  const valid=['offers','policy','account'];
+  renderView(valid.includes(hash)?hash:'home');
+}
+window.addEventListener('hashchange',handleRoute);
 
 function toggleMenu(){
   document.getElementById('mobileNav').classList.toggle('open');
@@ -2212,55 +2357,11 @@ function closeMobileMenu(){
 function toggleLang(){lang=lang==='ar'?'en':'ar';render()}
 
 // ══ RENDER ══
-function render(){
+function renderOffersGrid(targetId){
+  const target=document.getElementById(targetId);
+  if(!target) return;
   const t=T[lang];
-  document.documentElement.lang=lang;
-  document.documentElement.dir=t.dir;
-  // terms gate + splash text
-  document.getElementById('termsGateTitle').textContent=t.termsGateTitle;
-  document.getElementById('termsGateBody').textContent=t.termsGateBody;
-  document.getElementById('termsGateBtn').textContent=t.termsGateBtn;
-  window._splashQuotes=t.splashQuotes;
-  document.getElementById('contactModalTitle').textContent=t.contactModalTitle;
-  document.getElementById('contactModalDesc').textContent=t.contactModalDesc;
-  document.getElementById('contactName').placeholder=t.contactNamePh;
-  document.getElementById('contactEmail').placeholder=t.contactEmailPh;
-  document.getElementById('contactMessage').placeholder=t.contactMessagePh;
-  document.getElementById('contactSubmitBtn').textContent=t.contactSubmitBtn;
-  // promo
-  {
-    const cfg=siteSettings;
-    const salePrice=Math.round(cfg.basePrice*(1-cfg.discountPercent/100));
-    const promoStr=lang==='ar'
-      ?`عرض حصري — خصم |${cfg.discountPercent}%| على الباقة! سعر العرض |$${salePrice}| بدلاً من $${cfg.basePrice} — لا تفوّت الفرصة`
-      :`Exclusive Offer — |${cfg.discountPercent}% OFF| Whale Island Package! Price |$${salePrice}| instead of $${cfg.basePrice} — Do not miss out`;
-    const pp=promoStr.split('|');
-    document.getElementById('promoBanner').innerHTML=
-      pp[0]+
-      '<span class="promo-gold">'+(pp[1]||'')+'</span>'+
-      (pp[2]||'')+
-      '<span class="promo-red">'+(pp[3]||'')+'</span>'+
-      (pp[4]||'');
-  }
-  // nav
-  document.getElementById('brandTag').textContent=t.brandTag;
-  document.getElementById('langBtn').textContent=t.langBtn;
-  document.getElementById('whaleBtn').textContent=t.whaleBtn;
-  ['n1','n2','n3','n4'].forEach((id,i)=>{document.getElementById(id).textContent=t.nav[i]});
-  ['mn1','mn2','mn3','mn4'].forEach((id,i)=>{document.getElementById(id).textContent=t.nav[i]});
-  // hero
-  document.getElementById('heroBadge').textContent=t.heroBadge;
-  document.getElementById('heroSub').textContent=t.heroSub;
-  document.getElementById('hCta1').textContent=t.hCta1;
-  document.getElementById('hCta2').textContent=t.hCta2;
-  // hero stats removed
-  // countdown
-  // countdown removed
-  // offers
-  document.getElementById('offEye').textContent=t.offEye;
-  document.getElementById('offTitle').innerHTML=t.offTitle;
-  document.getElementById('offDesc').textContent=siteSettings.discountEnabled?t.offDesc:t.offDescNoDiscount;
-  document.getElementById('offersGrid').innerHTML=t.offers.map(o=>{
+  target.innerHTML=t.offers.map(o=>{
     const cfg=siteSettings;
     const salePrice=cfg.discountEnabled?Math.round(cfg.basePrice*(1-cfg.discountPercent/100)):cfg.basePrice;
     const fundedMinFmt='$'+Number(cfg.fundedMin).toLocaleString('en-US');
@@ -2311,6 +2412,57 @@ function render(){
       </div>
     </div>`;
   }).join('');
+}
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  // terms gate + splash text
+  document.getElementById('termsGateTitle').textContent=t.termsGateTitle;
+  document.getElementById('termsGateBody').textContent=t.termsGateBody;
+  document.getElementById('termsGateBtn').textContent=t.termsGateBtn;
+  window._splashQuotes=t.splashQuotes;
+  document.getElementById('contactModalTitle').textContent=t.contactModalTitle;
+  document.getElementById('contactModalDesc').textContent=t.contactModalDesc;
+  document.getElementById('contactName').placeholder=t.contactNamePh;
+  document.getElementById('contactEmail').placeholder=t.contactEmailPh;
+  document.getElementById('contactMessage').placeholder=t.contactMessagePh;
+  document.getElementById('contactSubmitBtn').textContent=t.contactSubmitBtn;
+  // promo
+  {
+    const cfg=siteSettings;
+    const salePrice=Math.round(cfg.basePrice*(1-cfg.discountPercent/100));
+    const promoStr=lang==='ar'
+      ?`عرض حصري — خصم |${cfg.discountPercent}%| على الباقة! سعر العرض |$${salePrice}| بدلاً من $${cfg.basePrice} — لا تفوّت الفرصة`
+      :`Exclusive Offer — |${cfg.discountPercent}% OFF| Whale Island Package! Price |$${salePrice}| instead of $${cfg.basePrice} — Do not miss out`;
+    const pp=promoStr.split('|');
+    document.getElementById('promoBanner').innerHTML=
+      pp[0]+
+      '<span class="promo-gold">'+(pp[1]||'')+'</span>'+
+      (pp[2]||'')+
+      '<span class="promo-red">'+(pp[3]||'')+'</span>'+
+      (pp[4]||'');
+  }
+  // nav
+  document.getElementById('brandTag').textContent=t.brandTag;
+  document.getElementById('langBtn').textContent=t.langBtn;
+  document.getElementById('whaleBtn').textContent=t.whaleBtn;
+  ['n1','n2','n3','n4'].forEach((id,i)=>{document.getElementById(id).textContent=t.nav[i]});
+  ['mn1','mn2','mn3','mn4'].forEach((id,i)=>{document.getElementById(id).textContent=t.nav[i]});
+  // hero
+  document.getElementById('heroBadge').textContent=t.heroBadge;
+  document.getElementById('heroSub').textContent=t.heroSub;
+  document.getElementById('hCta1').textContent=t.hCta1;
+  document.getElementById('hCta2').textContent=t.hCta2;
+  // hero stats removed
+  // countdown
+  // countdown removed
+  // offers
+  document.getElementById('offEye').textContent=t.offEye;
+  document.getElementById('offTitle').innerHTML=t.offTitle;
+  document.getElementById('offDesc').textContent=siteSettings.discountEnabled?t.offDesc:t.offDescNoDiscount;
+  renderOffersGrid('offersGrid');
+  if(currentUser && !currentUser.subscriptionActive) renderOffersGrid('accOverviewOffersGrid');
   // services
   document.getElementById('srvEye').textContent=t.srvEye;
   document.getElementById('srvTitle').innerHTML=t.srvTitle;
@@ -2448,7 +2600,6 @@ function render(){
     document.getElementById('payModalTitle').textContent=t.payModalTitle2;
     document.getElementById('payInstructions').textContent=t.payInstructions;
     document.getElementById('payNowBtnText').textContent=t.payNowBtnText;
-    document.getElementById('markPaidBtn').textContent=t.markPaidBtn;
     document.getElementById('payGenNote').innerHTML=t.payGenNote;
     document.getElementById('payCheckoutTitle').textContent=t.payCheckoutTitle;
     document.getElementById('payCheckoutDesc').textContent=t.payCheckoutDesc;
@@ -2463,21 +2614,29 @@ function render(){
     document.getElementById('payActiveUntilLbl').textContent=t.payActiveUntilLbl;
   }
   // account modal
-  if(document.getElementById('accModalTitle')){
-    document.getElementById('accModalTitle').textContent=t.accModalTitle;
+  if(document.getElementById('accPageEye')){
+    document.getElementById('accPageEye').textContent=t.accPageEye;
+    document.getElementById('accPageTitle').innerHTML=t.accPageTitle;
+    document.getElementById('accPageLogoutBtn').textContent=t.logoutBtn;
     document.getElementById('accTabOverviewBtn').textContent=t.accTabOverview;
+    document.getElementById('accTabSettingsBtn').textContent=t.accTabSettings;
     document.getElementById('accTabReferralBtn').textContent=t.accTabReferral;
-    document.getElementById('accTabWithdrawBtn').textContent=t.accTabWithdraw;
+    document.getElementById('accChangePwTitle').textContent=t.accChangePwTitle;
+    document.getElementById('pwCurrentLbl').textContent=t.pwCurrentLbl;
+    document.getElementById('pwNewLbl').textContent=t.pwNewLbl;
+    document.getElementById('pwConfirmLbl').textContent=t.pwConfirmLbl;
+    document.getElementById('pwSubmitBtn').textContent=t.pwSubmitBtn;
+    document.getElementById('accWithdrawTitle').textContent=t.accWithdrawTitle;
     document.getElementById('accRefIntro').textContent=t.accRefIntro;
     document.getElementById('wdAddressLbl').textContent=t.wdAddressLbl;
     document.getElementById('wdNetworkLbl').textContent=t.wdNetworkLbl;
     document.getElementById('wdAmountLbl').textContent=t.wdAmountLbl;
     document.getElementById('wdNote').textContent=t.wdNote;
     document.getElementById('wdSubmitBtn').textContent=t.wdSubmitBtn;
-    if(currentUser){
+    if(currentUser && currentView==='account'){
       if(accountActiveTab==='overview') renderAccountOverview();
-      if(accountActiveTab==='referral') renderAccountReferral();
-      if(accountActiveTab==='withdraw') renderAccountWithdraw();
+      if(accountActiveTab==='settings') renderAccountSettings();
+      if(accountActiveTab==='referral'){ renderAccountReferral(); renderAccountWithdraw(); }
     }
   }
   // account / auth / admin UI
@@ -2562,23 +2721,6 @@ async function handlePayNow(){
     btn.disabled=false;
   }
 }
-async function handleMarkPaid(){
-  const token=getToken();
-  if(!token) return;
-  const btn=document.getElementById('markPaidBtn');
-  btn.disabled=true;
-  try{
-    await fetch('/api/mark-paid',{method:'POST',headers:{Authorization:'Bearer '+token}});
-    await refreshCurrentUser();
-    checkoutInvoiceUrl=null;
-    renderPayModalState();
-    updateAccountUI();
-  }catch(err){
-    /* silent — user can retry */
-  }finally{
-    btn.disabled=false;
-  }
-}
 function copyToClip(text,btnId){
   navigator.clipboard.writeText(text).then(()=>{
     const btn=document.getElementById(btnId);
@@ -2600,9 +2742,6 @@ document.getElementById('payModal').addEventListener('click',function(e){
 });
 document.getElementById('contactModal').addEventListener('click',function(e){
   if(e.target===this) closeContactModal();
-});
-document.getElementById('accountModal').addEventListener('click',function(e){
-  if(e.target===this) closeAccountModal();
 });
 // Legacy countdown stub (no-op)
 function updateCountdown(){}
@@ -2709,7 +2848,7 @@ function switchAuthTab(tab){
   document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
   document.getElementById('registerForm').style.display=tab==='register'?'block':'none';
   hideAuthError();
-  if(tab==='register') generateCaptcha();
+  if(tab==='register'){ generateCaptcha(); applyRefCodeToForm(); }
   const link=document.getElementById('authSwitchLink');
   const t=T[lang];
   link.textContent=tab==='login'?t.authSwitchToRegister:t.authSwitchToLogin;
@@ -2779,7 +2918,7 @@ async function handleRegisterSubmit(e){
 
   setAuthLoading('registerForm',true);
   try{
-    const refCode=(new URLSearchParams(window.location.search)).get('ref')||getStoredRefCode();
+    const refCode=(document.getElementById('regRefCode').value||'').trim().toUpperCase();
     const res=await fetch('/api/register',{
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({email,password:pass,dob,country,city,phone,ref:refCode})
@@ -2819,14 +2958,20 @@ function onAuthSuccessProceed(){
     pendingAction=null;
     closeAuthModal();
     openPayModal();
+  } else if(pendingAction==='account'){
+    pendingAction=null;
+    closeAuthModal();
+    goToView('account');
   } else {
     closeAuthModal();
+    goToView('account');
   }
 }
 function logoutUser(){
   clearToken();
   currentUser=null;
   updateAccountUI();
+  if(currentView==='account') goToView('home');
 }
 
 // ── nav account badge ──
@@ -2834,7 +2979,7 @@ function updateAccountUI(){
   const t=T[lang];
   let html;
   if(currentUser){
-    html=`<div class="account-pill" title="${escapeHtml(currentUser.email)}" onclick="openAccountModal(event)">
+    html=`<div class="account-pill" title="${escapeHtml(currentUser.email)}" onclick="event.stopPropagation();goToView('account')">
       <span class="account-dot ${currentUser.subscriptionActive?'active':'inactive'}"></span>
       <span class="account-email-text">${escapeHtml(currentUser.email)}</span>
       <button class="account-logout-btn" onclick="event.stopPropagation();logoutUser()" title="${escapeHtml(t.logoutBtn)}"><i class="fa-solid fa-power-off"></i></button>
@@ -2848,67 +2993,112 @@ function updateAccountUI(){
   if(b) b.innerHTML=html;
 }
 
-// ══ ACCOUNT MODAL ══
+// ══ ACCOUNT PAGE ══
 let accountActiveTab='overview';
-function openAccountModal(e){
-  if(e) e.stopPropagation();
-  if(!currentUser){ openAuthModal(); return; }
-  document.getElementById('accountModal').classList.add('open');
-  document.body.style.overflow='hidden';
-  refreshCurrentUser().then(()=>{ switchAccountTab('overview'); });
-}
-function closeAccountModal(){
-  document.getElementById('accountModal').classList.remove('open');
-  document.body.style.overflow='';
-}
 function openReferralCta(){
-  if(currentUser){ openAccountModal(); switchAccountTab('referral'); }
+  if(currentUser) goToView('account');
   else openAuthModal();
+  if(currentUser) setTimeout(()=>switchAccountTab('referral'),0);
+}
+function renderAccountPage(){
+  if(!currentUser) return;
+  const t=T[lang];
+  document.getElementById('accPageEmail').textContent=currentUser.email;
+  switchAccountTab(accountActiveTab);
 }
 function switchAccountTab(tab){
   accountActiveTab=tab;
   document.getElementById('accTabOverviewBtn').classList.toggle('active',tab==='overview');
+  document.getElementById('accTabSettingsBtn').classList.toggle('active',tab==='settings');
   document.getElementById('accTabReferralBtn').classList.toggle('active',tab==='referral');
-  document.getElementById('accTabWithdrawBtn').classList.toggle('active',tab==='withdraw');
   document.getElementById('accOverviewPanel').style.display=tab==='overview'?'block':'none';
+  document.getElementById('accSettingsPanel').style.display=tab==='settings'?'block':'none';
   document.getElementById('accReferralPanel').style.display=tab==='referral'?'block':'none';
-  document.getElementById('accWithdrawPanel').style.display=tab==='withdraw'?'block':'none';
   if(tab==='overview') renderAccountOverview();
-  if(tab==='referral') renderAccountReferral();
-  if(tab==='withdraw') renderAccountWithdraw();
+  if(tab==='settings') renderAccountSettings();
+  if(tab==='referral'){ renderAccountReferral(); renderAccountWithdraw(); }
 }
 function renderAccountOverview(){
   if(!currentUser) return;
   const t=T[lang];
   const fmt=(ts)=>ts?new Date(ts).toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'}):'—';
   const subBox=document.getElementById('accSubBox');
+  const offersWrap=document.getElementById('accOverviewOffersWrap');
   if(currentUser.subscriptionActive){
     subBox.innerHTML=`<div class="acc-sub-box-title"><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> ${escapeHtml(t.accSubActiveTitle)}</div>
       <div class="acc-sub-box-sub">${escapeHtml(t.accSubActiveSince)}: <b>${fmt(currentUser.subscriptionActivatedAt)}</b> — ${escapeHtml(t.accSubActiveUntil)}: <b>${fmt(currentUser.subscriptionExpiresAt)}</b></div>`;
+    offersWrap.style.display='none';
   } else if(currentUser.paymentStatus==='pending_verification'){
     subBox.innerHTML=`<div class="acc-sub-box-title"><i class="fa-solid fa-circle-notch" style="color:var(--accent)"></i> ${escapeHtml(t.payPendingTitle)}</div>
       <div class="acc-sub-box-sub">${escapeHtml(t.payPendingDesc1)}</div>`;
+    offersWrap.style.display='none';
   } else {
     subBox.innerHTML=`<div class="acc-sub-box-title"><i class="fa-solid fa-circle-xmark" style="color:var(--gray)"></i> ${escapeHtml(t.accSubNoneTitle)}</div>
       <div class="acc-sub-box-sub">${escapeHtml(t.accSubNoneDesc)}</div>`;
+    offersWrap.style.display='block';
+    renderOffersGrid('accOverviewOffersGrid');
   }
+}
+function renderAccountSettings(){
+  if(!currentUser) return;
+  const t=T[lang];
   const grid=document.getElementById('accInfoGrid');
+  const fmt=(ts)=>ts?new Date(ts).toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'}):'—';
   const items=[
     [t.accInfoEmail,currentUser.email],
     [t.accInfoPhone,currentUser.phone||'—'],
     [t.accInfoCountry,currentUser.country||'—'],
     [t.accInfoCity,currentUser.city||'—'],
     [t.accInfoDob,currentUser.dob||'—'],
+    [t.accSubActiveTitle,currentUser.subscriptionActive?`${t.accSubActiveSince} ${fmt(currentUser.subscriptionActivatedAt)} — ${t.accSubActiveUntil} ${fmt(currentUser.subscriptionExpiresAt)}`:t.accSubNoneTitle],
   ];
   grid.innerHTML=items.map(([lbl,val])=>`<div class="acc-info-item"><div class="acc-info-lbl">${escapeHtml(lbl)}</div><div class="acc-info-val">${escapeHtml(String(val))}</div></div>`).join('');
+}
+async function submitChangePassword(e){
+  e.preventDefault();
+  const t=T[lang];
+  const token=getToken();
+  if(!token) return;
+  const current=document.getElementById('pwCurrent').value;
+  const next=document.getElementById('pwNew').value;
+  const confirm=document.getElementById('pwConfirm').value;
+  const msgEl=document.getElementById('pwMsg');
+  const btn=document.getElementById('pwSubmitBtn');
+  msgEl.textContent=''; msgEl.className='contact-form-msg';
+  if(next!==confirm){
+    msgEl.textContent=t.pwErrMismatch; msgEl.className='contact-form-msg error'; return;
+  }
+  btn.disabled=true;
+  try{
+    const res=await fetch('/api/change-password',{
+      method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+      body:JSON.stringify({currentPassword:current,newPassword:next})
+    });
+    const data=await res.json();
+    if(!res.ok){
+      msgEl.textContent=t['pwErr_'+data.error]||t.pwErrGeneric;
+      msgEl.className='contact-form-msg error';
+      return;
+    }
+    document.getElementById('changePwForm').reset();
+    msgEl.textContent=t.pwSuccess;
+    msgEl.className='contact-form-msg success';
+  }catch(err){
+    msgEl.textContent=t.pwErrGeneric;
+    msgEl.className='contact-form-msg error';
+  }finally{
+    btn.disabled=false;
+  }
 }
 function renderAccountReferral(){
   if(!currentUser) return;
   const t=T[lang];
   const link=window.location.origin+window.location.pathname+'?ref='+encodeURIComponent(currentUser.referralCode||'');
   document.getElementById('accRefLinkInput').value=link;
+  document.getElementById('accRefIntro').textContent=t.accRefIntro;
   document.getElementById('accRefStats').innerHTML=`
     <div class="acc-ref-stat"><div class="acc-ref-stat-num">${currentUser.referralRate||15}%</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefRate)}</div></div>
+    <div class="acc-ref-stat"><div class="acc-ref-stat-num">${currentUser.referralSignups||0}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefSignups)}</div></div>
     <div class="acc-ref-stat"><div class="acc-ref-stat-num">${currentUser.referralCount||0}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefCount)}</div></div>
     <div class="acc-ref-stat"><div class="acc-ref-stat-num">$${(currentUser.referralEarnings||0).toFixed(2)}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefEarnings)}</div></div>
     <div class="acc-ref-stat"><div class="acc-ref-stat-num">$${(currentUser.availableBalance||0).toFixed(2)}</div><div class="acc-ref-stat-lbl">${escapeHtml(t.accRefAvailable)}</div></div>
@@ -3006,6 +3196,9 @@ function renderAuthTexts(){
   document.getElementById('lblRegCountry').textContent=t.authCountry;
   document.getElementById('lblRegCity').textContent=t.authCity;
   document.getElementById('lblRegPhone').textContent=t.authPhone;
+  document.getElementById('lblRegRefCode').textContent=t.authRefCode;
+  document.getElementById('regRefCode').placeholder=t.authRefCodePlaceholder;
+  document.getElementById('regRefCodeHint').textContent=isRefCodeLocked()&&getStoredRefCode()?t.authRefCodeLockedHint:t.authRefCodeOptionalHint;
   document.getElementById('lblCaptcha').textContent=t.authCaptchaLabel;
   document.getElementById('regSubmitBtn').textContent=t.authRegisterSubmit;
   document.getElementById('authSwitchLink').textContent=
@@ -3344,6 +3537,7 @@ function renderAdminDashboard(){
       <td>${escapeHtml(u.phone||'-')}</td>
       <td>${dateStr}</td>
       <td><span class="admin-badge ${statusClass}">${escapeHtml(statusText)}</span></td>
+      <td>${u.referralSignups||0}</td>
       <td>${u.referralCount||0} / $${(u.referralEarnings||0).toFixed(2)}</td>
       <td><button class="admin-toggle-btn ${creatorBtnClass}" onclick="toggleContentCreator('${u.id}')">${escapeHtml(creatorBtnText)}</button></td>
       <td><button class="admin-toggle-btn ${btnClass}" onclick="toggleUserSubscription('${u.id}')">${escapeHtml(btnText)}</button></td>
@@ -3370,6 +3564,7 @@ function refreshAdminUI(){
   document.getElementById('thPhone').textContent=t.adminColPhone;
   document.getElementById('thDate').textContent=t.adminColDate;
   document.getElementById('thStatus').textContent=t.adminColStatus;
+  document.getElementById('thReferralSignups').textContent=t.adminColReferralSignups;
   document.getElementById('thReferrals').textContent=t.adminColReferrals;
   document.getElementById('thCreator').textContent=t.adminColCreator;
   document.getElementById('adminTabUsersBtn').textContent=t.adminTabUsers;
@@ -3516,10 +3711,23 @@ async function submitContactForm(e){
 }
 
 const LS_REFCODE='wt_ref_code';
+const LS_REFLOCKED='wt_ref_locked';
 function getStoredRefCode(){ return localStorage.getItem(LS_REFCODE)||''; }
+function isRefCodeLocked(){ return localStorage.getItem(LS_REFLOCKED)==='1'; }
 function captureRefCodeFromUrl(){
   const ref=(new URLSearchParams(window.location.search)).get('ref');
-  if(ref) localStorage.setItem(LS_REFCODE,ref.trim().toUpperCase().slice(0,20));
+  if(ref){
+    localStorage.setItem(LS_REFCODE,ref.trim().toUpperCase().slice(0,20));
+    localStorage.setItem(LS_REFLOCKED,'1');
+  }
+}
+function applyRefCodeToForm(){
+  const input=document.getElementById('regRefCode');
+  if(!input) return;
+  const code=getStoredRefCode();
+  input.value=code;
+  input.readOnly=isRefCodeLocked() && !!code;
+  input.classList.toggle('ref-code-locked', input.readOnly);
 }
 
 // ══ INIT ══
@@ -3527,7 +3735,10 @@ captureRefCodeFromUrl();
 render();
 loadSiteSettings();
 checkAdminRoute();
-refreshCurrentUser().then(updateAccountUI);
+refreshCurrentUser().then(()=>{
+  updateAccountUI();
+  handleRoute();
+});
 runSplashAndTermsGate();
 // countdown removed
 </script>
