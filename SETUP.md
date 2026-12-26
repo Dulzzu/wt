@@ -1,57 +1,62 @@
-# Environment Variables Setup
+# Whale Target: setup guide
 
-This site needs the following environment variables set in your Netlify
-dashboard (Site configuration → Environment variables) for everything to
-work correctly.
+Static site + Netlify Functions + Netlify Blobs. No database to install.
 
-## Required for the site to function at all
+## 1. Project layout
+```
+public/                  the ONLY folder that is served publicly (index.html, assets/)
+terminal/terminal.html   the subscriber-only terminal (NOT public, embedded server-side)
+netlify/functions/       API: auth, payments, subscriptions, referrals, admin
+scripts/build-terminal.mjs   re-embeds the terminal after you edit it
+```
+After editing `terminal/terminal.html` run `node scripts/build-terminal.mjs` and commit the regenerated
+`netlify/functions/_shared/terminal-html.mjs`.
 
-- **AUTH_SECRET** — any long random string (e.g. generate one with
-  `openssl rand -hex 32`). Used to sign login/session tokens and the admin
-  panel token. If you don't set this, a weak default is used — set a real
-  value before going live.
+## 2. Environment variables (Netlify > Site settings > Environment variables)
+| Variable | Required | Purpose |
+|---|---|---|
+| `AUTH_SECRET` | yes | long random string, signs sessions. Generate: `openssl rand -hex 32` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | yes | admin panel login (`yoursite.com/#admin`) |
+| `SITE_URL` | recommended | e.g. `https://whaletarget.com` (used in emails and payment callbacks) |
+| `NOWPAYMENTS_API_KEY` | for automatic checkout | creates a unique invoice per payment |
+| `NOWPAYMENTS_IPN_SECRET` | with the API key | verifies payment confirmations |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | recommended | Cloudflare bot protection on sign-up, login and reset |
+| `RESEND_API_KEY`, `MAIL_FROM` | for password reset emails | e.g. `Whale Target <no-reply@yourdomain.com>` |
 
-## Required for automatic payment activation (NOWPayments)
+The admin Dashboard shows which of these are connected.
 
-- **NOWPAYMENTS_API_KEY** — from your NOWPayments dashboard → Store
-  Settings → API keys. Used to create a unique payment invoice for each
-  user when they click "Pay Now".
-- **NOWPAYMENTS_IPN_SECRET** — from your NOWPayments dashboard → Store
-  Settings → Instant Payment Notifications (IPN). Used to verify that
-  payment-confirmation webhooks really came from NOWPayments and not
-  someone else pretending to be them.
+## 3. Cloudflare Turnstile (sign-up protection)
+Cloudflare dashboard > Turnstile > Add site > your domain > copy the **Site key** and **Secret key** into the two variables above.
+Until the keys are set the forms work without the CAPTCHA.
 
-### How the automatic activation works
+## 4. Password reset emails
+Create a free Resend account, verify your sending domain, create an API key, set `RESEND_API_KEY` and `MAIL_FROM`.
+Reset links are valid for 60 minutes and single use; changing a password signs out every other device.
 
-1. A logged-in user clicks **"Pay Now"** in the payment modal.
-2. Our `/api/create-payment` function calls the NOWPayments API to create
-   a unique invoice tied to that user's email, and opens it in a new tab.
-3. NOWPayments sends a webhook to `/api/nowpayments-ipn` every time the
-   payment's status changes.
-4. Once the payment is confirmed ("finished" or "confirmed"), that
-   function automatically activates the user's subscription for 12
-   months and credits their referrer's commission — no manual step
-   needed.
-5. The payment modal polls in the background and switches to "Subscription
-   Active" on its own once this happens.
+## 5. NOWPayments
+1. Create API key: NOWPayments > Store Settings > API keys.
+2. Create an IPN secret and set the IPN callback URL to `https://YOURSITE/api/nowpayments-ipn`.
+3. Set `NOWPAYMENTS_API_KEY` and `NOWPAYMENTS_IPN_SECRET`.
+Plans activate automatically when a payment is `finished`/`confirmed`. Monthly = 30 days, yearly = 365 days, lifetime = no expiry.
+Paying again before expiry extends the current period.
+**Payment-link mode:** without an API key, paste a NOWPayments payment link per plan in Admin > Settings. Customers pay, press
+"I already paid", and you approve them in Admin > Payments (the activation then behaves identically).
 
-### Fallbacks (still available even with automatic activation on)
+## 6. How the subscription lock works
+* The terminal is never a public file. `/api/terminal` returns it only to a signed-in user with an active plan.
+* The terminal pings `/api/terminal-ping` about every 45 seconds. When the plan expires the API answers 402 and the terminal locks itself and stops auto-trading.
+* A saved copy of the page cannot renew its 10-minute session token, so it locks as well.
+* Limitation: the terminal runs in the customer's browser, so a determined technical user could copy what is displayed.
+  Moving the strategy engine to the server is the only complete protection.
 
-- The **"I already paid (manual review)"** button is still shown, in case
-  a user's payment doesn't get picked up automatically for any reason
-  (e.g. IPN misconfigured, unusual payment flow). This flags their account
-  as "pending verification" so it's visible in the admin dashboard for a
-  staff member to check and activate manually.
-- The admin dashboard's **Activate/Deactivate** button always works
-  regardless of the automatic system, and behaves identically (same
-  12-month expiry, same one-time referral credit).
+## 7. Referrals
+* Commission (default 15%, creators or 200+ paid referrals 20%) is paid once, on the referred customer's first paid activation.
+* Admin > Referrals / Users: rename a referral code at the user's request; existing referrals stay attached.
+* Withdrawals: users request USDT (TRC20/BEP20); Admin > Withdrawals: Approve, Mark paid (with transaction hash) or Reject (balance returns automatically).
 
-If `NOWPAYMENTS_API_KEY` isn't set, the "Pay Now" button will show an
-error asking the user to contact you — the manual "I already paid" button
-and the admin panel still work normally either way.
-
-## Where to set these
-
-Netlify dashboard → your site → **Site configuration** → **Environment
-variables** → **Add a variable**. After adding/changing them, redeploy
-the site for the change to take effect.
+## 8. Migrating from the previous version
+* Existing accounts keep working. Old unsalted password hashes are upgraded to scrypt the first time each user logs in.
+* The publish directory changed from `.` to `public`. Static files now live in `public/`, so function source code is no longer exposed.
+* Old yearly NOWPayments invoices (order id `wt_<time>_<email>`) are still recognised and activate the yearly plan.
+* Plan prices in Admin > Settings are placeholders ($29 / $249 / $599). Set your own before launch.
+* Legal pages (Terms, Privacy, Risk) are generic drafts. Have a lawyer review them for your jurisdiction.
