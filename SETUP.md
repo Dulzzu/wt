@@ -61,16 +61,11 @@ Paying again before expiry extends the current period.
 * Plan prices in Admin > Settings are placeholders ($29 / $249 / $599). Set your own before launch.
 * Legal pages (Terms, Privacy, Risk) are generic drafts. Have a lawyer review them for your jurisdiction.
 
-## 9. What is editable without touching code (Admin panel > Settings)
-* **Prices** of the three plans, enable/disable each plan, optional NOWPayments payment link per plan.
-* **Referral program**: standard rate, creator rate, creator milestone, minimum withdrawal, withdrawal fee.
-* **Brand**: upload your **logo** (PNG, SVG, WebP or JPG, up to 300 KB). It replaces the mark in the header, footer, loading screen and browser-tab icon. Remove it to go back to the built-in mark.
-* **Social links** (X, Telegram, Instagram, TikTok, YouTube), **support email**, an optional **announcement banner** at the top of the site, and a switch to **close new subscriptions**.
-Files, if you prefer to replace the logo in code: `public/assets/logo.svg` and `public/assets/favicon.svg` (the page itself uses an inline mark so it works even offline).
-
-## 10. Front-end notes
-* `public/index.html` is one self-contained file. Colours, radius and fonts are CSS variables at the top (`:root`), so a re-theme is a few lines.
-* Live data: the ticker, radar, top movers and market tiles use Binance public data (REST + WebSocket) and show "–" if it is unreachable. Nothing is invented. The example plan is computed from the live BTC price and clearly labelled as an example.
-* The page deliberately describes benefits, not methodology. Strategy names, indicator lists and counts are not published anywhere on the public site.
-* Language switch (EN / عربي): English is default; Arabic switches to RTL with an animated transition and is remembered in `localStorage`. Add translations to the `AR` object (key = exact English text). Legal pages and the admin panel stay English.
-* The terminal (`terminal/terminal.html`) is minified and mangled when you run `node scripts/build-terminal.mjs` (needs `npm i -D terser`). This makes the logic hard to read but is not a substitute for server-side protection.
+## 9. Front-end notes (v2.1 redesign)
+* `public/index.html` is a single self-contained file: logo and all icons are inline SVG, so it renders correctly even when opened as a plain file
+  (only the fonts load from Google Fonts, with safe fallbacks). Account and admin features need the Netlify Functions, so test those on the deployed site.
+* Language switch (EN / عربي): English is the default. Arabic switches the page to RTL with an animated "reopen" transition and is remembered in `localStorage`.
+  Translations live in the `AR` object inside the page script (key = the exact English text). To translate a new string, add `"English text": "النص العربي"`.
+  Legal pages and the admin panel stay English by design.
+* Every number and market tile on the landing page is an illustrative sample and is labelled as such. Real data only appears inside the terminal.
+* Layout is verified at 320, 390, 768 and 1280 px widths with no horizontal overflow.
