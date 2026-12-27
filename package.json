@@ -3,5 +3,6 @@
   "private": true,
   "version": "2.0.0",
   "scripts": { "build:terminal": "node scripts/build-terminal.mjs" },
-  "dependencies": { "@netlify/blobs": "^10.7.9" }
+  "dependencies": { "@netlify/blobs": "^10.7.9" },
+  "devDependencies": { "terser": "^5.31.0" }
 }
