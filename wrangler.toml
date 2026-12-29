@@ -1,0 +1,12 @@
+name = "whale-target"
+main = "server/index.mjs"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+[[d1_databases]]
+binding = "DB"
+database_name = "whale-target"
+database_id = "PUT_ID_HERE"
