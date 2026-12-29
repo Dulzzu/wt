@@ -1,0 +1,35 @@
+import * as m0 from "./contact.mjs";
+import * as m1 from "./terminal.mjs";
+import * as m2 from "./claim-payment.mjs";
+import * as m3 from "./terminal-ping.mjs";
+import * as m4 from "./me.mjs";
+import * as m5 from "./reset-password.mjs";
+import * as m6 from "./admin-contacts.mjs";
+import * as m7 from "./settings.mjs";
+import * as m8 from "./forgot-password.mjs";
+import * as m9 from "./nowpayments-ipn.mjs";
+import * as m10 from "./wt.mjs";
+import * as m11 from "./register.mjs";
+import * as m12 from "./create-payment.mjs";
+import * as m13 from "./login.mjs";
+import * as m14 from "./admin-login.mjs";
+import * as m15 from "./admin-withdrawals.mjs";
+import * as m16 from "./withdraw.mjs";
+import * as m17 from "./change-password.mjs";
+import * as m18 from "./admin-stats.mjs";
+import * as m19 from "./admin-users.mjs";
+import { getStore } from "./blobs.mjs";
+import { bearer, verifyToken, json } from "./lib.mjs";
+import * as totp from "./totp.mjs";
+const all=[totp,m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12,m13,m14,m15,m16,m17,m18,m19];
+export default { async fetch(req, env) {
+  const p=new URL(req.url).pathname, m=all.find(a=>a.config.path===p);
+  if(!m) return env.ASSETS.fetch(req);
+  if(!env.AUTH_SECRET) return json({error:"server_not_configured"},500);
+  const who=(p==="/api/wt"||p==="/api/withdraw")&&req.method==="POST"&&verifyToken(bearer(req))?.email;
+  if(!who) return m.default(req);
+  const k="lock/"+who; await env.DB.prepare("DELETE FROM kv WHERE k=? AND v<?").bind(k,String(Date.now()-3e4)).run();
+  const r=await env.DB.prepare("INSERT OR IGNORE INTO kv VALUES(?,?)").bind(k,String(Date.now())).run();
+  if(!r.meta.changes) return json({error:"busy"},429);
+  try { return await m.default(req); } finally { await getStore("lock").delete(who); }
+} };
