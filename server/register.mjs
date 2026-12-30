@@ -7,7 +7,7 @@ export default async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   let b; try { b = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
   const email = normEmail(b.email), password = String(b.password || ""), dob = String(b.dob || ""), country = String(b.country || "").trim().slice(0, 100), city = String(b.city || "").trim().slice(0, 100), phone = String(b.phone || "").trim().slice(0, 30), refCode = String(b.ref || "").trim().toUpperCase().slice(0, 20);
-  if (!email || !password || !dob || !country || !city || !phone) return json({ error: "fields_required" }, 400);
+  if (!email || !password || !dob || !country || !phone) return json({ error: "fields_required" }, 400);
   if (!isEmail(email)) return json({ error: "invalid_email" }, 400);
   if (!strongEnough(password)) return json({ error: "password_short" }, 400);
   if (!/^[+]?[0-9\s\-]{7,18}$/.test(phone)) return json({ error: "invalid_phone" }, 400);
@@ -20,7 +20,7 @@ export default async (req) => {
   let referrer = null;
   if (refCode) { referrer = await findByCode(refCode); if (referrer && referrer.email === email) referrer = null; }
   const code = await newUniqueCode(), t = now();
-  const user = { id: `u_${t}_${Math.random().toString(36).slice(2, 8)}`, email, passHash: hashPassword(password), tv: 0, dob, country, city, phone, plan: null, subscriptionActive: false, subscriptionActivatedAt: null, subscriptionExpiresAt: null, paymentStatus: "none", paymentPendingAt: null, pendingPlan: null, referralCode: code, referredBy: referrer ? referrer.referralCode : null, referrerEmail: referrer ? referrer.email : null, referralCredited: false, isContentCreator: false, referralSignups: 0, referralCount: 0, referralEarnings: 0, referralList: [], withdrawals: [], createdAt: t, signupIp: clientIp(req) };
+  const user = { id: `u_${t}_${Math.random().toString(36).slice(2, 8)}`, email, passHash: hashPassword(password), tv: 0, dob, country, city, phone, plan: null, subscriptionActive: false, subscriptionActivatedAt: null, subscriptionExpiresAt: null, paymentStatus: "none", paymentPendingAt: null, pendingPlan: null, referralCode: code, referredBy: referrer ? referrer.referralCode : null, referrerEmail: referrer ? referrer.email : null, referralCredited: false, isContentCreator: false, wtPoints: 1000, referralSignups: 0, referralCount: 0, referralEarnings: 0, referralList: [], withdrawals: [], createdAt: t, signupIp: clientIp(req) };
   await saveUser(user);
   try { await getStore("wt-refcodes").set(`c:${code}`, email); } catch {}
   if (referrer) { referrer.referralSignups = (referrer.referralSignups || 0) + 1; referrer.referralList = [...(referrer.referralList || []), { email, at: t, subscribed: false }]; await saveUser(referrer); }

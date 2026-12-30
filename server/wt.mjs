@@ -1,11 +1,11 @@
 import { getStore } from "./blobs.mjs";
 import { json, authUser, isAdmin, saveUser, audit, allUsers, mineX } from "./lib.mjs";
 const S=()=>getStore("wt-settings"), D=864e5, OFF=0;
-export const extra=async()=>({social:{},discount:{percent:0,until:0},usdPer1000:0,withdrawOn:false,tasks:[],logo:"",...(await S().get("extra",{type:"json"}))});
+export const extra=async()=>({social:{},discount:{percent:0,until:0},usdPer1000:.005,minePerDay:1000,withdrawOn:false,tasks:[],logo:"",...(await S().get("extra",{type:"json"}))});
 const clean=(v)=>{try{const q=new URL(String(v).trim());return q.protocol==="https:"&&q.href.length<300?q.href.replace(/\/$/,""):""}catch{return""}};
 const day=(t)=>Math.floor((t+OFF)/D), end=(d)=>(d+1)*D-OFF;
 export default async (req)=>{
- const x=await extra(), b=req.method==="POST"?await req.json().catch(()=>({})):{};
+ const x=await extra(); x.usdPer1000||=.005; const b=req.method==="POST"?await req.json().catch(()=>({})):{};
  if(b.action==="admin"){ if(!isAdmin(req))return json({error:"unauthorized"},401);
   if(b.data==="list")return json((await allUsers()).flatMap(u=>Object.entries(u.subs||{}).filter(([,v])=>v.status==="pending").map(([id,v])=>({email:u.email,id,...v}))));
   if(b.review){const r=b.review,u=await getStore("wt-users").get("user:"+r.email,{type:"json"}),v=u?.subs?.[r.id];
@@ -17,8 +17,8 @@ export default async (req)=>{
  const u=await authUser(req);
  if(req.method!=="POST")return json(x); if(!u)return json({error:"unauthorized"},401);
  const t=Date.now(), m=u.mine;
- if(m&&!m.paid&&m.day<day(t)){u.wtPoints=(u.wtPoints||0)+Math.floor(1000*(m.x||1)*(end(m.day)-m.start)/D);m.paid=true;}
- if(b.action==="mine"&&(!u.mine||u.mine.day<day(t)))u.mine={day:day(t),start:t,x:mineX(u)};
+ if(m&&!m.paid&&m.day<day(t)){u.wtPoints=(u.wtPoints||0)+Math.floor((m.base||1000)*(m.x||1)*(end(m.day)-m.start)/D);m.paid=true;}
+ if(b.action==="mine"&&(!u.mine||u.mine.day<day(t)))u.mine={day:day(t),start:t,x:mineX(u),base:+x.minePerDay||1000};
  if(b.action==="task"){const k=x.tasks.find(a=>a.id===b.id); u.subs=u.subs||{};
   if(!k||["pending","approved"].includes(u.subs[k.id]?.status))return json({error:"already_sent"},400);
   const links={profile:clean(b.profile),...(k.post?{post:clean(b.post)}:{})};
@@ -29,7 +29,7 @@ export default async (req)=>{
  if(b.action==="wallet"){if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(b.address||""))return json({error:"bad_wallet"},400);u.solana=b.address;}
  if(b.action==="convert")return json({error:"convert_off"},400);
  await saveUser(u);
- return json({...x,logo:undefined,points:u.wtPoints||0,solana:u.solana||"",subs:u.subs||{},mine:u.mine&&u.mine.day===day(t)?{start:u.mine.start,end:end(u.mine.day)}:null,
+ return json({...x,logo:undefined,points:u.wtPoints||0,solana:u.solana||"",subs:u.subs||{},mine:u.mine&&u.mine.day===day(t)?{start:u.mine.start,end:end(u.mine.day),rate:(u.mine.base||1000)*(u.mine.x||1)}:null,
   usd:Math.max(0,(u.referralEarnings||0)-(u.withdrawals||[]).filter(w=>w.status!=="rejected").reduce((a,w)=>a+w.amount,0))});
 };
 export const config={path:"/api/wt"};
