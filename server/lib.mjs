@@ -134,9 +134,7 @@ export async function getSettings() {
 export const isActive = (u) => !!(u && u.subscriptionActive && (u.plan === "lifetime" || !u.subscriptionExpiresAt || u.subscriptionExpiresAt > now()));
 export function referralRate(u, s) {
   const r = s.referral;
-  let n = 0, last = Date.now();
-  for (const t of [...(u.refTimes || [])].reverse()) { if (last - t > 10 * 864e5 || Date.now() - t > 30 * 864e5) break; n++; last = t; }
-  const tier = n >= 100 ? 40 : n >= 50 ? 30 : 20;
+  const tier = (u.referralCount || 0) >= 50 ? Math.max(30, r.rate) : r.rate; // 30% after 50 paid referrals
   return u.isContentCreator ? Math.max(r.creatorRate, tier) : tier;
 }
 export const withdrawnTotal = (u) => (u.withdrawals || []).filter((w) => w.status !== "rejected").reduce((t, w) => t + (w.amount || 0), 0);
