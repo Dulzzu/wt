@@ -4,7 +4,7 @@ import { getStore } from "./blobs.mjs";
 export const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 export const SECRET = () => process.env.AUTH_SECRET || "change-me-insecure-default";
-export const SITE_URL = (req) => process.env.SITE_URL || process.env.URL || (req ? new URL(req.url).origin : "");
+export const SITE_URL = (req) => { const v = (process.env.SITE_URL || process.env.URL || (req ? new URL(req.url).origin : "")).trim().replace(/\/+$/, ""); return !v || /^https?:\/\//.test(v) ? v : "https://" + v; };
 export const users = () => getStore("wt-users");
 export const now = () => Date.now();
 export const clientIp = (req) => req.headers.get("cf-connecting-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
