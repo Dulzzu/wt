@@ -2,7 +2,7 @@
 <style>body{font:16px system-ui;max-width:600px;margin:auto;padding:16px}input,textarea,button{width:100%;padding:9px;margin:4px 0 12px;box-sizing:border-box}</style>
 <p>سجّل دخول الأدمن من الموقع أولاً.</p>
 <label>نسبة التخفيض %<input id="pc" type="number" min="0" max="90"></label><label>مدته بالأيام (0 = إيقاف)<input id="dd" type="number" value="0"></label>
-<label>قيمة 1000 نقطة بالدولار (0 = التحويل متوقف)<input id="rate" type="number" step="0.001"></label>
+<label>قيمة 1000 نقطة بالدولار (0 = التحويل متوقف)<input id="rate" type="number" step="0.001"><p>كمية التعدين اليومية (WT) — وحقل السعر أعلاه = قيمة 20,000 WT بالدولار</p><input id="mpd" type="number" min="1"></label>
 <label><input id="wd" type="checkbox" style="width:auto"> تفعيل السحب</label><br><label><input id="cl" type="checkbox" style="width:auto"> إغلاق الاشتراكات</label>
 <label>روابط التواصل: سطر لكل رابط (الاسم | الرابط). احذف السطر لتعطيله<textarea id="so" rows="4"></textarea></label>
 <label>المهام: (العنوان | الرابط | post إن كانت مشاركة)<textarea id="ts" rows="5"></textarea></label>
@@ -10,10 +10,10 @@
 <h3>إثباتات المهام</h3><button id="ld">عرض الطلبات</button><div id="rq"></div>
 <script>const $=i=>document.getElementById(i),H={Authorization:"Bearer "+localStorage.wt_admin};let x;
 const rows=v=>v.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(a=>a[0]&&a[1]);
-fetch("/api/wt").then(r=>r.json()).then(d=>{x=d;pc.value=d.discount.percent;rate.value=d.usdPer1000;wd.checked=d.withdrawOn;so.value=Object.entries(d.social).map(([n,v])=>n+" | "+v.url).join("\n");ts.value=d.tasks.map(t=>t.title+" | "+t.url+(t.post?" | post":"")).join("\n")});
+fetch("/api/wt").then(r=>r.json()).then(d=>{x=d;pc.value=d.discount.percent;rate.value=+(d.usdPer1000*20).toFixed(6);mpd.value=d.minePerDay;wd.checked=d.withdrawOn;so.value=Object.entries(d.social).map(([n,v])=>n+" | "+v.url).join("\n");ts.value=d.tasks.map(t=>t.title+" | "+t.url+(t.post?" | post":"")).join("\n")});
 fetch("/api/settings").then(r=>r.json()).then(s=>cl.checked=s.subscriptionsClosed);
 go.onclick=async()=>{const file=lg.files[0],logo=file?await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(file)}):x.logo;
-const data={logo,usdPer1000:+rate.value,withdrawOn:wd.checked,discount:+dd.value>0?{percent:Math.min(90,+pc.value),until:Date.now()+dd.value*864e5}:dd.value==="0"?{percent:0,until:0}:x.discount,
+const data={logo,usdPer1000:+rate.value/20,minePerDay:+mpd.value||1000,withdrawOn:wd.checked,discount:+dd.value>0?{percent:Math.min(90,+pc.value),until:Date.now()+dd.value*864e5}:dd.value==="0"?{percent:0,until:0}:x.discount,
 social:Object.fromEntries(rows(so.value).map(([n,url])=>[n,{url,on:true}])),tasks:rows(ts.value).map(([title,url,p])=>({id:title+url,title,url,post:p==="post"}))};
 const a=await fetch("/api/wt",{method:"POST",headers:H,body:JSON.stringify({action:"admin",data})}),b=await fetch("/api/settings",{method:"POST",headers:H,body:JSON.stringify({subscriptionsClosed:cl.checked})});alert(a.ok&&b.ok?"تم الحفظ":"فشل: تأكد من دخول الأدمن")}
 const post=b=>fetch("/api/wt",{method:"POST",headers:H,body:JSON.stringify({action:"admin",...b})}).then(r=>r.json());

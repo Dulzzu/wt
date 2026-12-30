@@ -125,7 +125,7 @@ html[dir=rtl] .tgb .btn,html[dir=rtl] .cta .btn .ic{transform:none}html[dir=rtl]
 <div style="position:relative;min-width:0"><div class="pop" style="top:-26px;inset-inline-end:14px">SIGNAL · BUY ETHUSDT · 71%</div><div class="pop" style="bottom:-24px;inset-inline-start:14px;animation-delay:3s"><span class="up">▲</span>TP1 HIT · +1.0R · stop to entry</div>
 <div class="hud win" id="heroWin"><div class="wb"><i></i><i></i><i></i><b>WHALETARGET://TERMINAL</b><em>EXAMPLE</em></div>
 <div class="wt"><span class="on">BTCUSDT · 4H</span><span>ETHUSDT</span><span>SOLUSDT</span><span>XAUUSD</span></div>
-<div class="qh"><div><b>BTC / USDT</b><small>Long-term swing · 4H</small></div><div style="text-align:end"><div class="px" id="mP">–</div><small id="mCh" class="up">+0.00%</small></div><span class="sig" id="mSig">BUY · TREND · 74%</span></div>
+<div class="qh"><div><b>BTC / USDT</b><small>Long-term swing · 4H</small></div><div style="text-align:end"><div class="xperk" id="mP">–</div><small id="mCh" class="up">+0.00%</small></div><span class="sig" id="mSig">BUY · TREND · 74%</span></div>
 <canvas id="mc"></canvas><div class="fl2"><i style="background:var(--up);width:61%"></i><i style="background:var(--dn);width:39%"></i></div>
 <div class="mx"><div>Entry<b id="mE">–</b></div><div>Stop loss<b class="dn" id="mS">–</b></div><div>TP1 · 1R<b class="up" id="mT1">–</b></div><div>TP2 · target<b class="up" id="mT2">–</b></div><div>Lev · margin<b id="mM">3x · $1,240</b></div><div>Risk at stop<b class="dn" id="mR">–</b></div><div>Reward : risk<b id="mRR">–</b></div><div>P&amp;L now<b id="mPL" class="up">+$0.00</b></div></div>
 <div class="ch"><span class="up">6 strategies agree</span><span>MTF +62%</span><span>Regime TREND</span><span>Flow +3</span><span>News +0.31</span></div>
@@ -411,18 +411,20 @@ h1{animation:up .9s both}@keyframes up{from{opacity:0;transform:translateY(30px)
 const api=(body)=>fetch("/api/wt",{method:body?"POST":"GET",headers:{Authorization:"Bearer "+(localStorage.wt_token||"")},body:body&&JSON.stringify(body)}).then(r=>r.json());
 const el=(t,txt,fn)=>{const e=document.createElement(t);e.textContent=txt||"";if(fn){e.className="btn bg";e.onclick=fn}return e};
 const f=$("footer"),l=$("#lang");
-const orig=$("#how");if(orig){const how=document.createElement("section");orig.after(how);const draw=()=>how.innerHTML='<div class="wrap"><h2>'+T("كيف تعمل وتكسب","How you earn")+'</h2><p>'+T("افتح حسابك، فعّل التعدين يومياً (1000 نقطة WT يومياً، وتتضاعف حسب باقتك)، نفّذ المهام (500 نقطة لكل مهمة)، وادعُ أصدقاءك لتحصل على عمولة 20% إلى 40% من اشتراكاتهم. الأرباح غير مضمونة وتعتمد على نشاطك.","Open an account, start mining daily (1000 WT a day, multiplied by your plan), finish tasks (500 each), and invite friends for 20% to 40% commission on their subscriptions. Earnings are not guaranteed.")+'</p></div>';draw();new MutationObserver(draw).observe(document.documentElement,{attributeFilter:["lang"]})}
+const orig=$("#how");if(orig){const how=document.createElement("section");orig.after(how);const draw=()=>how.innerHTML='<div class="wrap"><h2>'+T("كيف تعمل وتكسب","How you earn")+'</h2><p>'+T("افتح حسابك، فعّل التعدين يومياً (كمية يومية تتضاعف حسب باقتك)، نفّذ المهام (500 نقطة لكل مهمة)، وادعُ أصدقاءك لتحصل على عمولة 20% إلى 40% من اشتراكاتهم. الأرباح غير مضمونة وتعتمد على نشاطك.","Open an account, start mining daily (a daily amount multiplied by your plan), finish tasks (500 each), and invite friends for 20% to 40% commission on their subscriptions. Earnings are not guaranteed.")+'</p></div>';draw();new MutationObserver(draw).observe(document.documentElement,{attributeFilter:["lang"]})}
 api().then(x=>{ if(x.logo){document.querySelectorAll(".logo svg").forEach(s=>{const i=new Image();i.src=x.logo;i.style.cssText="height:40px;width:auto;object-fit:contain";s.replaceWith(i)});document.querySelectorAll('link[rel*=icon]').forEach(n=>n.remove());const k=el("link");k.rel="icon";k.href=x.logo;document.head.append(k)}
  const s=el("div");for(const[n,v]of Object.entries(x.social||{}))if(v.on&&/^https:\/\//.test(v.url)){const a=el("a",n);a.href=v.url;a.target="_blank";a.rel="noopener";a.className="btn";s.append(a)}f&&f.append(s);
  const d=x.discount;if(d&&d.until>Date.now()){const b=el("div",T("تخفيض ","Discount ")+d.percent+"% · "+new Date(d.until).toLocaleDateString());b.style.cssText="text-align:center;padding:10px;background:#ffb020;color:#111;font-weight:700";$("#pricing")?.prepend(b)}});
 const old=$(".tape");if(old){const t=old.cloneNode(false),row=el("div");t.removeAttribute("id");t.append(row);old.replaceWith(t);
  const tick=()=>fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT"]').then(r=>r.json()).then(a=>{const h=a.map(c=>`<span>${c.symbol.slice(0,-4)} <b>$${(+c.lastPrice).toLocaleString("en-US",{maximumFractionDigits:4})}</b> <span class="${c.priceChangePercent<0?"down":"up"}">${(+c.priceChangePercent).toFixed(2)}%</span></span>`).join("");row.innerHTML=h.repeat(4)}).catch(()=>row.textContent="");tick();setInterval(tick,15000)}
-const box=el("div");box.id="wtp";box.hidden=true;$("#acc")?.before(box);let st,seen="";
+const box=el("div");box.id="wtp";box.hidden=true;$("#acc")?.append(box);let st,seen="";
 const act=async b=>{const r=await api(b);if(r.error)return alert(r.error);st=r;draw()};
-function draw(){box.innerHTML="";const out=el("output"),addr=el("input");out.id="pts";addr.value=st.solana;addr.placeholder="Solana wallet";
- box.append(el("h2",T("محفظة WT","WT wallet")),out,el("p","USD: $"+st.usd.toFixed(2)),el("button",st.mine?T("التعدين يعمل","Mining active"):T("ابدأ التعدين","Start mining"),()=>act({action:"mine"})),Object.assign(el("div",""),{className:"soon",innerHTML:'<div aria-hidden="true">USD 000.00 ⇄ WT</div><span>'+T("التحويل إلى USD: قريباً","USD conversion: coming soon")+"</span>"}));
+function draw(){box.innerHTML="";const addr=el("input");addr.value=st.solana;addr.placeholder="Solana wallet";
+ const card=el("div");card.className="wcard";card.innerHTML=`<small>${T("محفظة WT","WT wallet")}</small><output id="pts"></output><output id="val"></output><small>20,000 WT = $${(st.usdPer1000*20).toFixed(2)} · ${T("التحويل إلى USD قريباً","USD conversion coming soon")}</small><small>${T("رصيد الإحالة","Referral balance")}: $${st.usd.toFixed(2)}</small>`;
+ const m=el("button",st.mine?T("التعدين يعمل","Mining active"):T("ابدأ التعدين","Start mining"),()=>act({action:"mine"}));m.className="btn bp";m.disabled=!!st.mine;
  const w=el("button",T("سحب","Withdraw"),async()=>{const r=await fetch("/api/withdraw",{method:"POST",headers:{Authorization:"Bearer "+localStorage.wt_token},body:JSON.stringify({address:st.solana,network:"SOL",amount:st.usd})}).then(r=>r.json());alert(r.error||T("تم إرسال الطلب","Request sent"));act({})});w.disabled=!st.withdrawOn||!st.solana;
- box.append(w,el("p"),addr,el("button",T("حفظ المحفظة","Save wallet"),()=>act({action:"wallet",address:addr.value.trim()})));
+ const row=el("div");row.className="wrow";row.append(m,w);const r2=el("div");r2.className="wrow";r2.append(addr,el("button",T("حفظ المحفظة","Save wallet"),()=>act({action:"wallet",address:addr.value.trim()})));
+ card.append(row,r2);box.append(card);tick();
  for(const k of st.tasks){const v=st.subs[k.id]||{},d=el("div");d.className="task";d.append(el("h3",k.title+" · +500"));
   if(v.status==="approved"||v.status==="pending"){d.append(el("p",v.status==="approved"?T("✓ تم القبول","✓ Approved"):T("قيد المراجعة","Under review")))}else{
    if(v.status)d.append(el("p",T("مرفوض، أعد الإرسال","Rejected, send again")));
@@ -430,8 +432,8 @@ function draw(){box.innerHTML="";const out=el("output"),addr=el("input");out.id=
    d.append(el("button",T("افتح المهمة","Open task"),()=>open(k.url,"_blank","noopener")),p);if(k.post)d.append(q);
    d.append(el("button",T("أرسل للمراجعة","Send for review"),()=>act({action:"task",id:k.id,profile:p.value,post:q.value})))}
   box.append(d)}}
-setInterval(()=>{const tk=localStorage.wt_token||"",show=!!tk&&$("#acc")?.offsetParent!=null;if(show&&seen!==tk){seen=tk;act({})}box.hidden=!show||!st;
- const o=$("#pts");if(o){const m=st.mine;o.textContent=(st.points+(m?1000*Math.max(0,Math.min(Date.now(),m.end)-m.start)/864e5:0)).toFixed(2)+" WT"}},1000)})();
+function tick(){const o=$("#pts");if(!o||!st)return;const m=st.mine,p=st.points+(m?(m.rate||1000)*Math.max(0,Math.min(Date.now(),m.end)-m.start)/864e5:0);o.textContent=p.toFixed(2)+" WT";$("#val").textContent="≈ $"+(p*st.usdPer1000/1000).toFixed(5)}
+setInterval(()=>{const tk=localStorage.wt_token||"",show=!!tk&&$("#acc")?.offsetParent!=null;if(show&&seen!==tk){seen=tk;act({})}box.hidden=!show||!st;tick()},1000)})();
 
 (()=>{const R=[["تصلك رسالة وتنتظر غيرك","ترى السوق بنفسك في أي وقت","You wait for a message","You check the market yourself"],["لا تعرف سبب التوصية","أداة تحليل حية أمامك","No idea why","A live analysis tool"],["قائمة عملات يختارها غيرك","أكبر 50 سوقاً والذهب","Someone else picks","Top 50 markets plus gold"],["اشتراك فقط","تعدين نقاط ومهام وعمولة إحالة","Just a fee","Points, tasks and referral commission"]];
 const sec=document.createElement("section");sec.id="vs";document.querySelector("#pricing")?.before(sec);
@@ -479,7 +481,7 @@ section[style*="#08101f"],.tape,footer,nav{background-color:#0b1625!important}
 #rl .lb i{display:block;height:100%;width:100%!important;background:#4aa8e8;transform:scaleX(0);transform-origin:left;animation:none!important}
 [dir=rtl] #rl .lb i{transform-origin:right}
 #rl.go .lb i{animation:fill 1.3s ease-in-out forwards!important}@keyframes fill{to{transform:scaleX(1)}}
-.tf input{width:100%;margin:6px 0;padding:11px;border-radius:8px;border:1px solid var(--bd2);background:var(--bg);color:var(--tx)}
+.gx input{width:100%;margin:6px 0;padding:11px;border-radius:8px;border:1px solid var(--bd2);background:var(--bg);color:var(--tx)}
 </style>
 <script>(()=>{
 const T=(a,e)=>document.documentElement.lang==="ar"?a:e;
@@ -488,9 +490,9 @@ const perks=()=>({monthly:[T("نقاط التعدين ×1","×1 mining points")]
  yearly:[T("نقاط تعدين يومية ×5","×5 daily mining points"),T("دعوات للحفلات والتنظيمات العملية القادمة","Invitations to future parties and working events")],
  lifetime:[T("نقاط تعدين يومية ×20","×20 daily mining points"),T("حفلات وتنظيمات عملية","Parties and working events"),T("حسابات ممولة مجاناً عند توفرها","Free funded accounts when available"),T("هدايا وكود النخبة","Gifts and an Elite code"),T("مزايا إضافية لاحقاً","More benefits to come")]});
 const decorate=()=>{if(!SET)return;const P=perks(),keys=["monthly","yearly","lifetime"].filter(k=>SET.plans[k].enabled);
- document.querySelectorAll("#plans .plan").forEach((c,i)=>{const k=keys[i];c.querySelectorAll(".px").forEach(n=>n.remove());
-  c.querySelector(".ul").insertAdjacentHTML("afterbegin",P[k].map(x=>`<li class="px"><b>${x}</b></li>`).join(""));
-  const u=ME&&ME.upgrades&&ME.upgrades[k];if(u!=null)c.querySelector(".btn").insertAdjacentHTML("beforebegin",`<p class="px">${T("ترقية بدفع الفارق","Upgrade for the difference")}: <b>${usd(u)}</b></p>`)})};
+ document.querySelectorAll("#plans .plan").forEach((c,i)=>{const k=keys[i];c.querySelectorAll(".xperk").forEach(n=>n.remove());
+  c.querySelector(".ul").insertAdjacentHTML("afterbegin",P[k].map(x=>`<li class="xperk">${x}</li>`).join(""));
+  const u=ME&&ME.upgrades&&ME.upgrades[k];if(u!=null)c.querySelector(".btn").insertAdjacentHTML("beforebegin",`<p class="xperk">${T("ترقية بدفع الفارق","Upgrade for the difference")}: <b>${usd(u)}</b></p>`)})};
 const r0=renderPlans;renderPlans=()=>{r0();decorate()};
 const n0=renderNav;renderNav=()=>{n0();if(SET)renderPlans()};
 new MutationObserver(()=>{if(SET)renderPlans()}).observe(document.documentElement,{attributeFilter:["lang"]});
@@ -500,15 +502,15 @@ const o0=accOverview;accOverview=u=>{const b=Object.entries(u.upgrades||{}).filt
  return o0(u)+`<p>${T("مضاعف التعدين","Mining multiplier")}: <b>×${u.mineX||1}</b></p>${b}`};
 Object.assign(ERR,{downgrade_not_allowed:"Your current plan is higher. You can switch after it ends.",bad_code:"Wrong or expired code.",totp_required:"Enter your Google Authenticator code, then sign in again.",upgrade_needs_api_key:"Upgrade is unavailable right now."});
 const lp=document.getElementById("lPass");
-lp.parentElement.insertAdjacentHTML("afterend",`<div class="tf"><input id="lCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Google Authenticator (2FA)"></div>`);
-document.getElementById("bForgot").insertAdjacentHTML("afterend",`<div class="tf"><button type="button" class="btn bg" id="recOpen"></button><div id="recBox" hidden><input id="rcC" inputmode="numeric" maxlength="6"><input id="rcP" type="password" autocomplete="new-password"><button type="button" class="btn bp" id="rcGo"></button></div></div>`);
+lp.parentElement.insertAdjacentHTML("afterend",`<div class="gx"><input id="lCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Google Authenticator (2FA)"></div>`);
+document.getElementById("bForgot").insertAdjacentHTML("afterend",`<div class="gx"><button type="button" class="btn bg" id="recOpen"></button><div id="recBox" hidden><input id="rcC" inputmode="numeric" maxlength="6"><input id="rcP" type="password" autocomplete="new-password"><button type="button" class="btn bp" id="rcGo"></button></div></div>`);
 const label=()=>{recOpen.textContent=T("أو استرجع بكود Authenticator","Or recover with an Authenticator code");rcC.placeholder=T("كود Authenticator","Authenticator code");rcP.placeholder=T("كلمة السر الجديدة","New password");rcGo.textContent=T("تغيير كلمة السر","Change password")};
 label();new MutationObserver(label).observe(document.documentElement,{attributeFilter:["lang"]});
 recOpen.onclick=()=>{recBox.hidden=!recBox.hidden};
 rcGo.onclick=async()=>{try{await api("totp",{body:{action:"recover",email:fEmail.value,code:rcC.value,password:rcP.value},auth:false});toast(T("تم تغيير كلمة السر، سجّل الدخول","Password changed, sign in"));openAuth("login")}catch(e){toast(msg(e))}};
 const f0=accReferrals;accReferrals=u=>`<p class="panel">${T("نقاط كل إحالة مدفوعة: شهري 5,000 — سنوي 20,000 — مدى الحياة 50,000، بالإضافة إلى العمولة المالية.","Points per paid referral: Monthly 5,000, Yearly 20,000, Lifetime 50,000, plus your cash commission.")}</p>`+f0(u);
 doLogin=async()=>{hide("eLogin");setBusy("bLogin",true,"Signing in…");try{const r=await api("login",{body:{email:lEmail.value,password:lPass.value,code:lCode.value,cf:cfTok("Login")},auth:false});localStorage.setItem(LS.t,r.token);ME=r.user;closeM("authM");onAuthed(true)}catch(e){show("eLogin",msg(e));cfReset("Login")}setBusy("bLogin",false,"Sign in")};
-const a0=accSecurity;accSecurity=()=>a0()+`<div class="panel tf" style="margin-top:18px"><h4>Google Authenticator</h4>${ME.totp
+const a0=accSecurity;accSecurity=()=>a0()+`<div class="panel gx" style="margin-top:18px"><h4>Google Authenticator</h4>${ME.totp
  ?`<p>${T("المصادقة مفعّلة. أدخل الكود لإيقافها.","Enabled. Enter a code to turn it off.")}</p><input id="tfC" maxlength="6" inputmode="numeric"><button class="btn bg" onclick="tf('disable')">${T("إيقاف","Turn off")}</button>`
  :`<input id="tfP" type="password" placeholder="${T("كلمة السر الحالية","Current password")}"><button class="btn bp" onclick="tf('setup')">${T("تفعيل","Set up")}</button><div id="tfS"></div>`}</div>`;
 window.tf=async act=>{const v=id=>(document.getElementById(id)||{}).value;try{const r=await api("totp",{body:{action:act,password:v("tfP"),code:v("tfC")}});
@@ -564,4 +566,38 @@ const draw=()=>{const t=document.documentElement.lang==="ar"?"Whale Target من�
 draw();new MutationObserver(draw).observe(document.documentElement,{attributeFilter:["lang"]})})();</script>
 <style>#disc,.disc{grid-column:1/-1;margin:16px auto;padding:14px 16px;max-width:720px;text-align:center;line-height:1.9;border:1px solid var(--bd2);border-radius:10px;color:var(--tx)}#disc{margin:0 16px 24px}</style>
 <style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,code,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img{-webkit-user-drag:none}</style>
-<script>["copy","cut","contextmenu"].forEach(n=>document.addEventListener(n,e=>{if(!e.target.closest||!e.target.closest("input,textarea,code"))e.preventDefault()}))</script></body></html>
+<script>["copy","cut","contextmenu"].forEach(n=>document.addEventListener(n,e=>{if(!e.target.closest||!e.target.closest("input,textarea,code"))e.preventDefault()}))</script><style>
+.wcard{max-width:640px;margin:18px auto;padding:22px;border:1px solid var(--bd2);border-radius:16px;background:linear-gradient(160deg,#1a2030,#07090d);display:grid;gap:8px}
+.wcard small{color:var(--mu)}#pts{font-size:34px;font-weight:800;direction:ltr}#val{font-size:18px;color:var(--cy);direction:ltr}
+.wrow{display:flex;gap:8px;flex-wrap:wrap}.wrow>*{flex:1 1 130px}.wrow input{padding:11px;border-radius:8px;border:1px solid var(--bd2);background:#000;color:#fff}
+.ph{padding:20px;border:1px solid var(--bd2);border-radius:16px;margin-bottom:16px;background:linear-gradient(160deg,#1a2030,#0a0d13)}
+.ph h3{font-size:24px;margin:4px 0}.acpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.acpg div{padding:14px;border:1px solid var(--bd);border-radius:12px;display:grid;gap:6px;text-align:center}.acpg .on{border-color:#fff}
+.f2 select,#rDial{width:100%;padding:11px;border-radius:8px;border:1px solid var(--bd2);background:var(--pn);color:var(--tx)}
+#ready{margin:14px 0;padding:14px 16px;border-inline-start:3px solid #fff;background:#ffffff0d;line-height:1.9}
+</style>
+<script>(()=>{
+const T=(a,e)=>document.documentElement.lang==="ar"?a:e,onLang=f=>new MutationObserver(f).observe(document.documentElement,{attributeFilter:["lang"]});
+// brand images from /assets: first file that loads wins
+const pick=(name,done)=>{const ex=["svg","png","webp","jpg","jpeg","ico"];const next=i=>{if(i>=ex.length)return;const u=`/assets/${name}.${ex[i]}`,im=new Image();im.onload=()=>done(u);im.onerror=()=>next(i+1);im.src=u};next(0)};
+pick("logo",u=>document.querySelectorAll(".logo svg").forEach(s=>{const im=new Image();im.src=u;im.alt="";im.style.cssText="height:36px;width:auto;max-width:90px;object-fit:contain";s.replaceWith(im)}));
+pick("favicon",u=>{document.querySelectorAll('link[rel*=icon]').forEach(n=>n.remove());const l=document.createElement("link");l.rel="icon";l.href=u;document.head.append(l)});
+// signed-in visitors land on their account
+let first=true;const rn=renderNav;renderNav=()=>{rn();if(first){first=false;if(ME&&!location.hash&&!/reset|pay/.test(location.search))openAccount("overview")}};
+const ov=accOverview;accOverview=u=>{const keys=["monthly","yearly","lifetime"].filter(k=>SET&&SET.plans[k].enabled),on=u.subscriptionActive;
+ return `<div class="ph"><small>${T("باقتك الحالية","Your current plan")}</small><h3>${on?PLAN[u.plan]:T("لا يوجد اشتراك","No active plan")}</h3><small>${T("مضاعف التعدين","Mining multiplier")} ×${u.mineX||1}</small><div class="acpg">${keys.map(k=>{const cur=on&&u.plan===k,up=u.upgrades&&u.upgrades[k],low=on&&!cur&&up==null;return `<div class="${cur?"on":""}"><b>${PLAN[k]}</b><span>${usd(up??SET.plans[k].price)}</span>${cur?`<small>${T("باقتك","Current")}</small>`:low?"":`<button class="btn bp" onclick="startPlan('${k}')">${up!=null?T("ترقية","Upgrade"):T("اشترك","Subscribe")}</button>`}</div>`}).join("")}</div></div>`+ov(u).replace(/<p>(مضاعف التعدين|Mining multiplier)[\s\S]*$/,"")};
+// sign-up: country and dial-code lists, no city
+const C="DZ213 MA212 TN216 LY218 EG20 MR222 SD249 SA966 AE971 QA974 KW965 BH973 OM968 JO962 LB961 SY963 IQ964 YE967 PS970 TR90 FR33 BE32 CH41 DE49 ES34 IT39 GB44 NL31 PT351 SE46 NO47 DK45 FI358 AT43 PL48 RO40 GR30 IE353 CZ420 HU36 UA380 RU7 US1 CA1 MX52 BR55 AR54 CL56 CO57 PE51 VE58 IN91 PK92 BD880 LK94 NP977 CN86 HK852 TW886 JP81 KR82 ID62 MY60 SG65 TH66 VN84 PH63 AU61 NZ64 ZA27 NG234 KE254 GH233 SN221 CI225 CM237 ML223 NE227 TD235 ET251 TZ255 UG256 AO244 CD243 SO252 DJ253 KM269 IR98 AF93 AZ994 KZ7 UZ998 GE995 AM374 AL355 RS381 BA387 BG359 HR385 SK421 SI386 LT370 LV371 EE372 IS354 LU352 MT356 CY357 MD373 BY375 MK389".split(" ").map(x=>[x.slice(0,2),x.slice(2)]);
+const sel=document.createElement("select");sel.id="rCountry";const dial=document.createElement("select");dial.id="rDial";
+const fill=()=>{const n=new Intl.DisplayNames([T("ar","en")],{type:"region"}),en=new Intl.DisplayNames(["en"],{type:"region"}),a=sel.selectedIndex,d=dial.selectedIndex,l=[...C].sort((x,y)=>n.of(x[0]).localeCompare(n.of(y[0])));
+ sel.innerHTML=`<option value="">${T("اختر الدولة","Select country")}</option>`+l.map(c=>`<option value="${en.of(c[0])}" data-d="${c[1]}">${n.of(c[0])}</option>`).join("");
+ dial.innerHTML=`<option value="">${T("رمز الهاتف","Phone code")}</option>`+l.map(c=>`<option value="+${c[1]}">+${c[1]} ${n.of(c[0])}</option>`).join("");if(a>0)sel.selectedIndex=a;if(d>0)dial.selectedIndex=d};
+fill();onLang(fill);
+document.getElementById("rCountry").replaceWith(sel);document.getElementById("rCity").parentElement.hidden=true;
+const ph=document.getElementById("rPhone");ph.before(dial);ph.placeholder="555 000 000";
+sel.onchange=()=>{const d=sel.selectedOptions[0].dataset.d;if(d)dial.value="+"+d};
+const dr=doRegister;doRegister=()=>{const v=ph.value;ph.value=dial.value&&v?dial.value+" "+v.trim().replace(/^0+/,""):"";dr();ph.value=v};
+const p=document.createElement("p");p.id="ready";document.querySelector("header.hero h1").after(p);
+const say=()=>p.textContent=T("نقدّم صفقات جاهزة وتحليلاً فنياً شاملاً باستخدام أكثر من 50 استراتيجية تداول. نحدد الصفقة واتجاهها بعد تأكيد أغلبية الاستراتيجيات الغالبة للاتجاه.","Ready trade setups and full technical analysis using more than 50 trading strategies. A trade and its direction are set only after most of the leading strategies confirm that direction.");say();onLang(say);
+})();</script>
+<style>@media(max-width:700px){#plans{display:grid!important;grid-template-columns:1fr!important;gap:16px}#plans .plan{width:100%;min-width:0}}</style></body></html>
